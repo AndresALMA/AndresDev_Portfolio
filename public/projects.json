@@ -37,6 +37,7 @@
     "description": "CS2 skin market intelligence backed by a Neo4j graph.",
     "evidence": "Modeled skins, traders and risk cycles in Neo4j, exposed Next.js Route Handlers and documented the graph model and Cypher queries.",
     "tech": ["next", "react", "typescript", "tailwind", "neo4j", "playwright"],
-    "pending": ["[PLACEHOLDER] repository URL", "[PLACEHOLDER] screenshot .webp"]
+    "url": "https://github.com/AndresALMA/SkinGraph",
+    "pending": ["[PLACEHOLDER] screenshot .webp"]
   }
 ]
