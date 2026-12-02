@@ -16,8 +16,8 @@
       "websocket",
       "playwright"
     ],
+    "url": "https://github.com/AndresALMA/TCGpokemon",
     "pending": [
-      "[PLACEHOLDER] repository URL",
       "[PLACEHOLDER] screenshot .webp",
       "[PLACEHOLDER] demo credentials"
     ]
