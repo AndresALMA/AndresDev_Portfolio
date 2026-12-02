@@ -18,7 +18,7 @@ describe('skills catalog', () => {
   });
 
   it('links skills only to known project ids', () => {
-    const knownProjects = ['tcg-pokemon', 'skingraph', 'portfolio'];
+    const knownProjects = ['tcg-pokemon', 'tcg-pokemon-store', 'skingraph', 'portfolio'];
 
     for (const skill of skills) {
       for (const projectId of skill.projects ?? []) {

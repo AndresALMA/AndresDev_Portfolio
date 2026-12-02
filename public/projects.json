@@ -23,6 +23,15 @@
     ]
   },
   {
+    "id": "tcg-pokemon-store",
+    "title": "TCG Pokémon Store",
+    "description": "Pokémon TCG Pocket storefront with a React client and an Express REST API.",
+    "evidence": "Imported 2,916 cards into MongoDB, kept carts in Redis with a 24h TTL, secured routes with JWT and bcrypt, and weighted the scratch-card draw by rarity.",
+    "tech": ["react", "tailwind", "framer-motion", "node", "express", "mongodb", "redis", "vite"],
+    "url": "https://github.com/421457-LeonardoMoscovich/TCG-PokemonStore",
+    "pending": ["[PLACEHOLDER] live demo URL", "[PLACEHOLDER] screenshot .webp"]
+  },
+  {
     "id": "skingraph",
     "title": "SkinGraph",
     "description": "CS2 skin market intelligence backed by a Neo4j graph.",
