@@ -1,0 +1,144 @@
+<section class="border-y border-slate-800 bg-slate-900/40 py-12" aria-labelledby="skills-heading">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <header class="max-w-2xl">
+      <h2 id="skills-heading" class="text-xl font-semibold text-white">Tools &amp; technologies</h2>
+      <p class="mt-2 text-sm text-slate-400">
+        The stack I build with day to day, then the tools I have worked with and what I am exploring next.
+      </p>
+    </header>
+
+    <!-- Ring 1: core stack, the profile's identity -->
+    <div class="mt-8">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Core stack</h3>
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        @for (skill of coreSkills; track skill.id) {
+          <li
+            data-core-skill
+            class="flex flex-col items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-center"
+          >
+            @if (skill.logo) {
+              <img
+                [src]="'/logos/' + skill.logo"
+                [alt]="skill.name + ' logo'"
+                class="h-10 w-10 object-contain"
+                width="40"
+                height="40"
+              />
+            } @else {
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 text-xs font-semibold text-slate-300"
+                role="img"
+                [attr.aria-label]="skill.name"
+              >
+                {{ skillAbbreviation(skill) }}
+              </span>
+            }
+            <span class="text-sm font-medium text-white">{{ skill.name }}</span>
+            @if (skill.projects?.length) {
+              <span class="text-[11px] leading-tight text-slate-500">
+                @for (project of skill.projects; track project) {
+                  <span>{{ projectLabel(project) }}{{ $last ? '' : ' · ' }}</span>
+                }
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+
+    <!-- Ring 2: also proficient, a scannable chip grid by area -->
+    <div class="mt-10">
+      <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-accent">Also proficient</h3>
+      <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (group of proficientGroups; track group.area) {
+          <div>
+            <h4 class="text-xs font-medium uppercase tracking-wider text-slate-500">{{ group.label }}</h4>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              @for (skill of group.skills; track skill.id) {
+                <li
+                  data-skill-chip
+                  class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-300"
+                >
+                  @if (skill.logo) {
+                    <img
+                      [src]="'/logos/' + skill.logo"
+                      alt=""
+                      aria-hidden="true"
+                      class="h-4 w-4 object-contain"
+                      width="16"
+                      height="16"
+                    />
+                  }
+                  {{ skill.name }}
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Ring 3: exploring and table-stakes tooling, behind a collapsible -->
+    <details class="group mt-10 rounded-xl border border-slate-800 bg-slate-900/60">
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-medium text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        <span>Also exploring &amp; everyday tools ({{ collapsedCount }})</span>
+        <span class="text-xs text-slate-500 group-open:hidden">Show</span>
+        <span class="hidden text-xs text-slate-500 group-open:inline">Hide</span>
+      </summary>
+
+      <div class="space-y-5 border-t border-slate-800 px-5 py-5">
+        @for (group of exploringGroups; track group.area) {
+          <div>
+            <h4 class="text-xs font-medium uppercase tracking-wider text-slate-500">{{ group.label }}</h4>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              @for (skill of group.skills; track skill.id) {
+                <li
+                  data-skill-chip
+                  class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-950/60 px-3 py-1 text-xs text-slate-400"
+                >
+                  @if (skill.logo) {
+                    <img
+                      [src]="'/logos/' + skill.logo"
+                      alt=""
+                      aria-hidden="true"
+                      class="h-4 w-4 object-contain opacity-80"
+                      width="16"
+                      height="16"
+                    />
+                  }
+                  {{ skill.name }}
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        <div>
+          <h4 class="text-xs font-medium uppercase tracking-wider text-slate-500">Herramientas del día a día</h4>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            @for (skill of everydaySkills; track skill.id) {
+              <li
+                data-skill-chip
+                class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-950/60 px-3 py-1 text-xs text-slate-500"
+              >
+                @if (skill.logo) {
+                  <img
+                    [src]="'/logos/' + skill.logo"
+                    alt=""
+                    aria-hidden="true"
+                    class="h-4 w-4 object-contain opacity-70"
+                    width="16"
+                    height="16"
+                  />
+                }
+                {{ skill.name }}
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>

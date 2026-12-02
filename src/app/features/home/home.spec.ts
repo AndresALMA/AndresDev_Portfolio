@@ -73,10 +73,10 @@ describe('Home', () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const methodology = element.querySelector('[data-methodology]');
-    const carousel = element.querySelector('app-skills-carousel');
+    const skills = element.querySelector('app-skills');
 
     expect(methodology).not.toBeNull();
-    expect(carousel).not.toBeNull();
-    expect(methodology!.compareDocumentPosition(carousel!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(skills).not.toBeNull();
+    expect(methodology!.compareDocumentPosition(skills!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

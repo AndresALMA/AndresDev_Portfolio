@@ -3,11 +3,11 @@ import { RouterLink } from '@angular/router';
 
 import { methodologies } from '../../core/data/methodology';
 import { profilePhotoUrl } from '../../core/data/profile';
-import { SkillsCarousel } from '../../shared/components/skills-carousel/skills-carousel';
+import { Skills } from '../../shared/components/skills/skills';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, SkillsCarousel],
+  imports: [RouterLink, Skills],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
