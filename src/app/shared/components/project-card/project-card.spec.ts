@@ -101,5 +101,10 @@ describe('ProjectCard', () => {
 
     expect(element.querySelector('video')?.getAttribute('src')).toBe(withVideo.videoUrl);
     expect(element.querySelector('.media-placeholder')).toBeNull();
+
+    const video = element.querySelector('video');
+    expect(video?.hasAttribute('controls')).toBe(false);
+    expect(video?.hasAttribute('disablepictureinpicture')).toBe(true);
+    expect(video?.hasAttribute('disableremoteplayback')).toBe(true);
   });
 });
