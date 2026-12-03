@@ -17,10 +17,8 @@
       "playwright"
     ],
     "url": "https://github.com/AndresALMA/TCGpokemon",
-    "pending": [
-      "[PLACEHOLDER] screenshot .webp",
-      "[PLACEHOLDER] demo credentials"
-    ]
+    "videoUrl": "/videos/demo_tcgpokemon.mp4",
+    "pending": []
   },
   {
     "id": "tcg-pokemon-store",
@@ -30,7 +28,7 @@
     "tech": ["react", "tailwind", "framer-motion", "node", "express", "mongodb", "redis", "vite"],
     "url": "https://github.com/AndresALMA/TCG-PokemonStore",
     "videoUrl": "/videos/demo_tcg_pokestore.mp4",
-    "pending": ["[PLACEHOLDER] live demo URL"]
+    "pending": []
   },
   {
     "id": "skingraph",
@@ -39,6 +37,7 @@
     "evidence": "Modeled skins, traders and risk cycles in Neo4j, exposed Next.js Route Handlers and documented the graph model and Cypher queries.",
     "tech": ["next", "react", "typescript", "tailwind", "neo4j", "playwright"],
     "url": "https://github.com/AndresALMA/SkinGraph",
-    "pending": ["[PLACEHOLDER] screenshot .webp"]
+    "videoUrl": "/videos/demo_skingraph.mp4",
+    "pending": []
   }
 ]
