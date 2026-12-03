@@ -29,7 +29,8 @@
     "evidence": "Imported 2,916 cards into MongoDB, kept carts in Redis with a 24h TTL, secured routes with JWT and bcrypt, and weighted the scratch-card draw by rarity.",
     "tech": ["react", "tailwind", "framer-motion", "node", "express", "mongodb", "redis", "vite"],
     "url": "https://github.com/AndresALMA/TCG-PokemonStore",
-    "pending": ["[PLACEHOLDER] live demo URL", "[PLACEHOLDER] screenshot .webp"]
+    "videoUrl": "/videos/demo_tcg_pokestore.mp4",
+    "pending": ["[PLACEHOLDER] live demo URL"]
   },
   {
     "id": "skingraph",

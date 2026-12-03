@@ -1,4 +1,4 @@
-export type ProjectUrl = `https://${string}` | `http://${string}`;
+export type ProjectUrl = string;
 
 export interface Project {
   readonly id: string;

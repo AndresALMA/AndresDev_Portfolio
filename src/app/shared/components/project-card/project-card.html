@@ -16,8 +16,11 @@
       [src]="item.videoUrl"
       [attr.aria-label]="'Demo of ' + item.title"
       class="h-44 w-full bg-black object-cover"
-      controls
-      preload="metadata"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
     ></video>
   } @else {
     <div class="media-placeholder h-44 w-full bg-slate-800/60" aria-hidden="true"></div>
