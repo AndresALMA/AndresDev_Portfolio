@@ -39,15 +39,14 @@ describe('Home', () => {
     expect(element.querySelector('a[href="/projects"]')?.textContent?.trim()).toContain('project portfolio');
   });
 
-  it('reserves a highlighted slot for the future profile photo in the hero', async () => {
+  it('renders the profile photo in the hero from the hero asset', async () => {
     const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const photo = element.querySelector('[data-profile-photo]');
+    const photo = element.querySelector('img[alt="Andres"]');
 
-    expect(photo?.hasAttribute('data-placeholder')).toBe(true);
-    expect(photo?.textContent).toContain('[PLACEHOLDER]');
-    expect(photo?.textContent).toContain('profile photo');
+    expect(photo?.getAttribute('src')).toBe('/hero/tup.jpg');
+    expect(element.querySelector('[data-profile-photo]')).toBeNull();
   });
 
   it('renders the methodology and project knowledge cards with pending fields', async () => {
