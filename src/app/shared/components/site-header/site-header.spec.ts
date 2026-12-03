@@ -19,14 +19,29 @@ describe('SiteHeader', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/', '/projects']);
   });
 
-  it('shows the CV as the only remaining placeholder without broken hrefs', async () => {
+  it('links both CV PDFs with safe targets and no remaining placeholders', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const markers = Array.from(element.querySelectorAll('[data-placeholder]'));
 
-    expect(markers.map((marker) => marker.textContent?.trim())).toEqual(['[PLACEHOLDER] CV']);
-    expect(markers[0].className).toContain('amber');
+    expect(Array.from(element.querySelectorAll('[data-placeholder]'))).toEqual([]);
+
+    const pdfLinks = Array.from(element.querySelectorAll('ul a')).filter((link) =>
+      (link.getAttribute('href') ?? '').endsWith('.pdf'),
+    );
+
+    expect(pdfLinks.map((link) => link.getAttribute('href'))).toEqual([
+      '/cv/Almarcha-Andres-CV-EN.pdf',
+      '/cv/Almarcha-Andres-CV-ES.pdf',
+    ]);
+
+    for (const link of pdfLinks) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toContain('noopener');
+      expect(link.getAttribute('rel')).toContain('noreferrer');
+      expect(link.getAttribute('aria-label')).toBeTruthy();
+    }
+
     expect(Array.from(element.querySelectorAll('a')).some((link) => link.getAttribute('href') === '#')).toBe(false);
   });
 
@@ -34,7 +49,7 @@ describe('SiteHeader', () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const links = Array.from(element.querySelectorAll('ul a'));
+    const links = Array.from(element.querySelectorAll('ul a')).filter((link) => link.querySelector('img'));
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       'https://github.com/AndresALMA',
