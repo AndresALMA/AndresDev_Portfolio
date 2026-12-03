@@ -1,67 +1,111 @@
-<header class="border-b border-slate-800 bg-ink/80 backdrop-blur">
-  <div
-    class="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
-  >
-    <a routerLink="/" aria-label="AndresDev, home" class="text-lg font-semibold tracking-tight text-white">
-      AndresDev<span class="text-accent">.</span>
-    </a>
-    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <nav aria-label="Main navigation" class="flex gap-6 text-sm font-medium text-slate-300">
+<header class="fixed top-0 left-0 right-0 z-50">
+  <div class="w-full transition-all duration-300 flex justify-center bg-transparent pt-6">
+    <div class="px-6 md:px-12 py-3 flex items-center justify-between w-full max-w-[1400px] mx-auto">
+      <!-- Logo -->
+      <a
+        routerLink="/"
+        aria-label="AndresDev, inicio"
+        class="font-bold tracking-tighter flex items-center gap-2 transition-colors text-white"
+      >
+        <span class="block text-lg sm:text-xl font-bold tracking-tight">AndresDev<span class="text-accent">.</span></span>
+      </a>
+
+      <!-- Navegación principal (oculta en móvil) -->
+      <nav class="hidden md:flex flex-1 justify-center items-center gap-8 py-2">
         <a
           routerLink="/"
           routerLinkActive="text-white underline underline-offset-4"
           [routerLinkActiveOptions]="{ exact: true }"
+          class="relative text-sm font-medium transition-colors py-1 whitespace-nowrap text-zinc-400 hover:text-white"
         >
           Home
         </a>
-        <a routerLink="/projects" routerLinkActive="text-white underline underline-offset-4">Projects</a>
+        <a
+          routerLink="/projects"
+          routerLinkActive="text-white underline underline-offset-4"
+          class="relative text-sm font-medium transition-colors py-1 whitespace-nowrap text-zinc-400 hover:text-white"
+        >
+          Projects
+        </a>
       </nav>
-      <ul aria-label="Profile links" class="flex items-center gap-1">
-        <li>
-          <a
-            href="https://github.com/AndresALMA"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="AndresDev on GitHub"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:opacity-90"
+
+      <!-- Acciones a la derecha (ocultas en móvil) -->
+      <div class="hidden md:flex flex-1 justify-end items-center gap-3">
+        <app-cv-download />
+
+        <a
+          href="https://github.com/AndresALMA"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="AndresDev on GitHub"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:opacity-90"
+        >
+          <img src="/logos/github.svg" alt="" class="h-5 w-5" width="20" height="20" />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/andres-almarcha-775110363/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Andres Almarcha on LinkedIn"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:opacity-90"
+        >
+          <img src="/logos/linkedin.svg" alt="" class="h-5 w-5" width="20" height="20" />
+        </a>
+      </div>
+
+      <!-- Menú hamburguesa (móvil) -->
+      <div class="md:hidden flex-1 flex justify-end items-center gap-2">
+        <button
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="menuOpen"
+          class="p-2 transition-colors text-white"
+          aria-label="Abrir menú"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-menu w-6 h-6"
+            aria-hidden="true"
           >
-            <img src="/logos/github.svg" alt="" class="h-5 w-5" width="20" height="20" />
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://www.linkedin.com/in/andres-almarcha-775110363/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Andres Almarcha on LinkedIn"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:opacity-90"
-          >
-            <img src="/logos/linkedin.svg" alt="" class="h-5 w-5" width="20" height="20" />
-          </a>
-        </li>
-        <li>
-          <a
-            href="/cv/Almarcha-Andres-CV-EN.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Download CV in English (PDF)"
-            class="inline-flex h-10 items-center rounded-md px-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white"
-          >
-            CV · EN
-          </a>
-        </li>
-        <li>
-          <a
-            href="/cv/Almarcha-Andres-CV-ES.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Descargar CV en español (PDF)"
-            class="inline-flex h-10 items-center rounded-md px-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-white"
-          >
-            CV · ES
-          </a>
-        </li>
-      </ul>
+            <path d="M4 5h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 19h16"></path>
+          </svg>
+        </button>
+      </div>
     </div>
+  </div>
+
+  <!-- Menú desplegable móvil -->
+  <div
+    *ngIf="menuOpen"
+    class="md:hidden w-full px-6 pb-4 pt-2 border-b border-white/10 bg-black/80 backdrop-blur"
+  >
+    <nav class="flex flex-col gap-2">
+      <a
+        routerLink="/"
+        routerLinkActive="text-white"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+        class="block py-3 text-sm font-medium text-zinc-400 hover:text-white"
+      >
+        Home
+      </a>
+      <a
+        routerLink="/projects"
+        routerLinkActive="text-white"
+        (click)="closeMenu()"
+        class="block py-3 text-sm font-medium text-zinc-400 hover:text-white"
+      >
+        Projects
+      </a>
+    </nav>
   </div>
 </header>
