@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+﻿import { Component, input } from '@angular/core';
 
 import { skillAbbreviation, skillById } from '../../../core/data/skills';
 import { Project } from '../../../core/models/project';

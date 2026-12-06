@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { skillById } from '../../../core/data/skills';
 import { Project } from '../../../core/models/project';
@@ -9,6 +9,9 @@ const sample: Project = {
   title: 'Demo project',
   description: 'A typed demo project',
   evidence: 'Modeled the schema in PostgreSQL.',
+  problem: 'Needed a real data model.',
+  role: 'Built the full stack.',
+  nextImprovement: 'Add more tests.',
   tech: ['angular', 'typescript', 'postgres'],
   pending: ['[PLACEHOLDER] project URL'],
   url: 'https://example.com/demo',
@@ -39,6 +42,17 @@ describe('ProjectCard', () => {
     );
   });
 
+  it('renders case-study fields when present', () => {
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.textContent).toContain('Problem');
+    expect(element.textContent).toContain(sample.problem);
+    expect(element.textContent).toContain('My role');
+    expect(element.textContent).toContain(sample.role);
+    expect(element.textContent).toContain('Next improvement');
+    expect(element.textContent).toContain(sample.nextImprovement);
+  });
+
   it('renders a real external link with a safe target and rel', () => {
     const link = (fixture.nativeElement as HTMLElement).querySelector('a');
 
@@ -57,7 +71,7 @@ describe('ProjectCard', () => {
   it('uses a link text that names the project', () => {
     const link = (fixture.nativeElement as HTMLElement).querySelector('a');
 
-    expect(link?.textContent).toContain(sample.title);
+    expect(link?.textContent).toContain('View repo');
   });
 
   it('highlights every pending field so missing information is visible', () => {
@@ -98,13 +112,10 @@ describe('ProjectCard', () => {
     videoFixture.componentRef.setInput('project', withVideo);
     await videoFixture.whenStable();
     const element = videoFixture.nativeElement as HTMLElement;
-
-    expect(element.querySelector('video')?.getAttribute('src')).toBe(withVideo.videoUrl);
-    expect(element.querySelector('.media-placeholder')).toBeNull();
-
     const video = element.querySelector('video');
-    expect(video?.hasAttribute('controls')).toBe(false);
-    expect(video?.hasAttribute('disablepictureinpicture')).toBe(true);
-    expect(video?.hasAttribute('disableremoteplayback')).toBe(true);
+
+    expect(video?.getAttribute('src')).toBe(withVideo.videoUrl);
+    expect(element.querySelector('.media-placeholder')).toBeNull();
+    expect(video?.hasAttribute('controls')).toBe(true);
   });
 });

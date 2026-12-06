@@ -1,18 +1,21 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-cv-download',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './cv-download.html',
   styleUrl: './cv-download.css',
 })
 export class CvDownload {
-  lang: 'es' | 'en' = 'es';
+  lang: 'es' | 'en' = 'en';
 
   get cvText(): string {
-    return this.lang === 'es' ? 'Descargar CV' : 'Download Resume';
+    return this.lang === 'es' ? 'Descargar CV' : 'Download CV';
+  }
+
+  get ariaLabel(): string {
+    return this.lang === 'es'
+      ? 'Descargar CV en español (PDF)'
+      : 'Download resume in English (PDF)';
   }
 
   get cvHref(): string {

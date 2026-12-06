@@ -47,3 +47,7 @@ Thumbs.db
 /.atl/
 /utilities/
 /.vscode/
+
+# Local design sandbox (never published)
+/design-sandbox/
+

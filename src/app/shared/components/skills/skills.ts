@@ -10,11 +10,11 @@ interface AreaGroup {
 }
 
 const areaLabels: Readonly<Record<SkillArea, string>> = {
-  languages: 'Lenguajes',
+  languages: 'Languages',
   frontend: 'Frontend',
   backend: 'Backend',
-  data: 'Bases de datos',
-  tools: 'Herramientas y testing',
+  data: 'Databases',
+  tools: 'Tools & testing',
 };
 
 const areaOrder: readonly SkillArea[] = ['languages', 'frontend', 'backend', 'data', 'tools'];

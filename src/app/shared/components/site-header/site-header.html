@@ -1,44 +1,120 @@
-<header class="fixed top-0 left-0 right-0 z-50">
-  <div class="w-full transition-all duration-300 flex justify-center bg-transparent pt-6">
-    <div class="px-6 md:px-12 py-3 flex items-center justify-between w-full max-w-[1400px] mx-auto">
-      <!-- Logo -->
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-ink/85 backdrop-blur">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
+    <a
+      routerLink="/"
+      aria-label="AndresDev, home"
+      class="font-bold tracking-tighter text-white"
+    >
+      <span class="block text-lg font-bold tracking-tight sm:text-xl">AndresDev<span class="text-accent">.</span></span>
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
       <a
         routerLink="/"
-        aria-label="AndresDev, inicio"
-        class="font-bold tracking-tighter flex items-center gap-2 transition-colors text-white"
+        routerLinkActive="text-white"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
       >
-        <span class="block text-lg sm:text-xl font-bold tracking-tight">AndresDev<span class="text-accent">.</span></span>
+        Home
       </a>
+      <a
+        routerLink="/projects"
+        routerLinkActive="text-white"
+        class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
+      >
+        Projects
+      </a>
+    </nav>
 
-      <!-- Navegación principal (oculta en móvil) -->
-      <nav class="hidden md:flex flex-1 justify-center items-center gap-8 py-2">
+    <div class="hidden items-center gap-3 md:flex">
+      <app-cv-download />
+      <a
+        href="https://github.com/AndresALMA"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="AndresDev on GitHub"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800"
+      >
+        <img src="/logos/github.svg" alt="" class="h-5 w-5" width="20" height="20" />
+      </a>
+      <a
+        href="https://www.linkedin.com/in/andres-almarcha-775110363/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Andres Almarcha on LinkedIn"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800"
+      >
+        <img src="/logos/linkedin.svg" alt="" class="h-5 w-5" width="20" height="20" />
+      </a>
+    </div>
+
+    <button
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="mobile-nav"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-md text-white transition hover:bg-slate-800 md:hidden"
+      [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-6 w-6"
+        aria-hidden="true"
+      >
+        @if (menuOpen) {
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        } @else {
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        }
+      </svg>
+    </button>
+  </div>
+
+  @if (menuOpen) {
+    <div id="mobile-nav" class="border-t border-white/10 bg-ink/95 px-6 py-4 backdrop-blur md:hidden">
+      <nav class="flex flex-col gap-1" aria-label="Mobile">
         <a
           routerLink="/"
-          routerLinkActive="text-white underline underline-offset-4"
+          routerLinkActive="text-white"
           [routerLinkActiveOptions]="{ exact: true }"
-          class="relative text-sm font-medium transition-colors py-1 whitespace-nowrap text-zinc-400 hover:text-white"
+          (click)="closeMenu()"
+          class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
         >
           Home
         </a>
         <a
           routerLink="/projects"
-          routerLinkActive="text-white underline underline-offset-4"
-          class="relative text-sm font-medium transition-colors py-1 whitespace-nowrap text-zinc-400 hover:text-white"
+          routerLinkActive="text-white"
+          (click)="closeMenu()"
+          class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
         >
           Projects
         </a>
       </nav>
 
-      <!-- Acciones a la derecha (ocultas en móvil) -->
-      <div class="hidden md:flex flex-1 justify-end items-center gap-3">
+      <div class="mt-4 border-t border-slate-800 pt-4">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Resume</p>
         <app-cv-download />
+      </div>
 
+      <div class="mt-4 flex items-center gap-3 border-t border-slate-800 pt-4">
         <a
           href="https://github.com/AndresALMA"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="AndresDev on GitHub"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:opacity-90"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-700 text-slate-300 transition hover:bg-slate-800"
         >
           <img src="/logos/github.svg" alt="" class="h-5 w-5" width="20" height="20" />
         </a>
@@ -47,65 +123,11 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Andres Almarcha on LinkedIn"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:opacity-90"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-700 text-slate-300 transition hover:bg-slate-800"
         >
           <img src="/logos/linkedin.svg" alt="" class="h-5 w-5" width="20" height="20" />
         </a>
       </div>
-
-      <!-- Menú hamburguesa (móvil) -->
-      <div class="md:hidden flex-1 flex justify-end items-center gap-2">
-        <button
-          (click)="toggleMenu()"
-          [attr.aria-expanded]="menuOpen"
-          class="p-2 transition-colors text-white"
-          aria-label="Abrir menú"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-menu w-6 h-6"
-            aria-hidden="true"
-          >
-            <path d="M4 5h16"></path>
-            <path d="M4 12h16"></path>
-            <path d="M4 19h16"></path>
-          </svg>
-        </button>
-      </div>
     </div>
-  </div>
-
-  <!-- Menú desplegable móvil -->
-  <div
-    *ngIf="menuOpen"
-    class="md:hidden w-full px-6 pb-4 pt-2 border-b border-white/10 bg-black/80 backdrop-blur"
-  >
-    <nav class="flex flex-col gap-2">
-      <a
-        routerLink="/"
-        routerLinkActive="text-white"
-        [routerLinkActiveOptions]="{ exact: true }"
-        (click)="closeMenu()"
-        class="block py-3 text-sm font-medium text-zinc-400 hover:text-white"
-      >
-        Home
-      </a>
-      <a
-        routerLink="/projects"
-        routerLinkActive="text-white"
-        (click)="closeMenu()"
-        class="block py-3 text-sm font-medium text-zinc-400 hover:text-white"
-      >
-        Projects
-      </a>
-    </nav>
-  </div>
+  }
 </header>

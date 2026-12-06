@@ -1,10 +1,13 @@
-export type ProjectUrl = string;
+﻿export type ProjectUrl = string;
 
 export interface Project {
   readonly id: string;
   readonly title: string;
   readonly description: string;
   readonly evidence: string;
+  readonly problem?: string;
+  readonly role?: string;
+  readonly nextImprovement?: string;
   readonly tech: readonly string[];
   readonly pending: readonly string[];
   readonly url?: ProjectUrl;

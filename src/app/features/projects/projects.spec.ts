@@ -1,10 +1,11 @@
-import { signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+﻿import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
+import { signal } from '@angular/core';
 
-import { Project, ProjectCatalogError, ProjectCatalogStatus } from '../../core/models/project';
-import { ProjectCatalog } from '../../core/services/project-catalog';
 import { Projects } from './projects';
+import { ProjectCatalog } from '../../core/services/project-catalog';
+import { Project, ProjectCatalogError, ProjectCatalogStatus } from '../../core/models/project';
 
 const sample: Project = {
   id: 'demo',
@@ -24,6 +25,7 @@ async function render(
   await TestBed.configureTestingModule({
     imports: [Projects],
     providers: [
+      provideRouter([]),
       {
         provide: ProjectCatalog,
         useValue: {

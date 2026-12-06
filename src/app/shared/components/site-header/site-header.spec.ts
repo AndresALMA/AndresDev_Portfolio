@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+﻿import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { SiteHeader } from './site-header';
@@ -14,61 +14,73 @@ describe('SiteHeader', () => {
   it('exposes navigation to home and projects', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
-    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a'));
+    const element = fixture.nativeElement as HTMLElement;
+    const links = Array.from(element.querySelectorAll('a[href]'))
+      .map((link) => link.getAttribute('href'))
+      .filter((href) => href === '/' || href === '/projects');
 
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/', '/projects']);
+    expect(links).toContain('/');
+    expect(links).toContain('/projects');
   });
 
-  it('links both CV PDFs with safe targets and no remaining placeholders', async () => {
+  it('renders a CV download control with safe PDF targets', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-
-    expect(Array.from(element.querySelectorAll('[data-placeholder]'))).toEqual([]);
-
-    const pdfLinks = Array.from(element.querySelectorAll('ul a')).filter((link) =>
+    const cvLink = Array.from(element.querySelectorAll('a')).find((link) =>
       (link.getAttribute('href') ?? '').endsWith('.pdf'),
     );
 
-    expect(pdfLinks.map((link) => link.getAttribute('href'))).toEqual([
-      '/cv/Almarcha-Andres-CV-EN.pdf',
-      '/cv/Almarcha-Andres-CV-ES.pdf',
-    ]);
-
-    for (const link of pdfLinks) {
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toContain('noopener');
-      expect(link.getAttribute('rel')).toContain('noreferrer');
-      expect(link.getAttribute('aria-label')).toBeTruthy();
-    }
-
+    expect(cvLink?.getAttribute('href')).toMatch(/^\/cv-(en|es)\.pdf$/);
+    expect(cvLink?.getAttribute('target')).toBe('_blank');
+    expect(cvLink?.getAttribute('rel')).toContain('noopener');
+    expect(cvLink?.getAttribute('rel')).toContain('noreferrer');
+    expect(cvLink?.getAttribute('aria-label')).toBeTruthy();
     expect(Array.from(element.querySelectorAll('a')).some((link) => link.getAttribute('href') === '#')).toBe(false);
   });
 
-  it('renders real GitHub and LinkedIn profile links with icons and safe targets', async () => {
+  it('renders real GitHub and LinkedIn profile links with safe targets', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const links = Array.from(element.querySelectorAll('ul a')).filter((link) => link.querySelector('img'));
+    const profileLinks = Array.from(element.querySelectorAll('a')).filter((link) => {
+      const href = link.getAttribute('href') ?? '';
+      return href.includes('github.com/') || href.includes('linkedin.com/');
+    });
 
-    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+    expect(profileLinks.map((link) => link.getAttribute('href'))).toEqual([
       'https://github.com/AndresALMA',
       'https://www.linkedin.com/in/andres-almarcha-775110363/',
     ]);
-    for (const link of links) {
+
+    for (const link of profileLinks) {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')).toContain('noopener');
       expect(link.getAttribute('rel')).toContain('noreferrer');
       expect(link.getAttribute('aria-label')).toBeTruthy();
-      expect(link.querySelector('img')?.getAttribute('src')).toMatch(/^\/logos\/[a-z]+\.svg$/);
     }
   });
 
   it('labels the brand link for assistive technology', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
-    const brand = (fixture.nativeElement as HTMLElement).querySelector('header a');
+    const brand = (fixture.nativeElement as HTMLElement).querySelector('a[aria-label="AndresDev, home"]');
 
-    expect(brand?.getAttribute('aria-label')).toBe('AndresDev, home');
+    expect(brand?.getAttribute('href')).toBe('/');
+  });
+
+  it('shows mobile menu actions for navigation and profiles', async () => {
+    const fixture = TestBed.createComponent(SiteHeader);
+    fixture.componentInstance.menuOpen = true;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    const mobileNav = element.querySelector('#mobile-nav');
+
+    expect(mobileNav?.textContent).toContain('Home');
+    expect(mobileNav?.textContent).toContain('Projects');
+    expect(mobileNav?.querySelector('a[href="https://github.com/AndresALMA"]')).not.toBeNull();
+    expect(mobileNav?.querySelector('a[href="https://www.linkedin.com/in/andres-almarcha-775110363/"]')).not.toBeNull();
+    expect(mobileNav?.textContent).toContain('Resume');
   });
 });

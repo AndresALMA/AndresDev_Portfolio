@@ -1,0 +1,24 @@
+﻿# Andres Almarcha — Portfolio
+
+> Junior full-stack developer in Argentina (UTN). I build end-to-end web products with Angular, TypeScript, Spring Boot, Node.js and SQL/NoSQL databases. Open to junior opportunities.
+
+## Links
+- Website: https://andresalmarcha.vercel.app/
+- GitHub: https://github.com/AndresALMA
+- LinkedIn: https://www.linkedin.com/in/andres-almarcha-775110363/
+- CV (EN): https://andresalmarcha.vercel.app/cv-en.pdf
+- CV (ES): https://andresalmarcha.vercel.app/cv-es.pdf
+
+## Projects
+- [TCG Pokémon](https://github.com/AndresALMA/TCGpokemon): Digital TCG with Spring Boot engine + Angular client. Game state as PostgreSQL snapshots (Flyway), real-time moves over STOMP/WebSocket.
+- [TCG Pokémon Store](https://github.com/AndresALMA/TCG-PokemonStore): Pokémon TCG storefront (React + Express). 2,916 cards in MongoDB, Redis carts (24h TTL), JWT+bcrypt auth, rarity-weighted scratch draw.
+- [SkinGraph](https://github.com/AndresALMA/SkinGraph): CS2 skin market intelligence (Next.js + Neo4j). Skins/traders/risk cycles modeled in Neo4j, Route Handlers, documented Cypher queries.
+
+## Skills
+- Core: Angular, TypeScript, Git/GitHub, Testing.
+- Proficient: Java, Spring Boot, Node.js, HTML/CSS, SQL.
+- Exploring: React, Python.
+- Everyday: Linux.
+
+## About
+Programming student at UTN (Argentina). Focus on typed code, clear data models, and usable interfaces.
