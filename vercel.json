@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/projects", "destination": "/", "permanent": true },
     { "source": "/cv", "destination": "/cv-es.pdf", "permanent": false },
     { "source": "/resume", "destination": "/cv-en.pdf", "permanent": false }
   ]

@@ -45,7 +45,7 @@ describe('Home', () => {
     expect(element.querySelectorAll('h1').length).toBe(1);
     expect(element.querySelector('h1')?.textContent).toContain('end-to-end web products');
     expect(element.textContent).toContain('Junior Full-Stack Developer');
-    expect(element.querySelector('a[href="/projects"]')?.textContent).toContain('View projects');
+    expect(element.querySelector('a[href="#work"]')?.textContent).toContain('See my work');
   });
 
   it('renders the profile photo in the hero from the hero asset', async () => {

@@ -11,16 +11,16 @@ describe('SiteHeader', () => {
     }).compileComponents();
   });
 
-  it('exposes navigation to home and projects', async () => {
+  it('exposes navigation to the work, about and contact sections', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const links = Array.from(element.querySelectorAll('a[href]'))
-      .map((link) => link.getAttribute('href'))
-      .filter((href) => href === '/' || href === '/projects');
+    const links = Array.from(element.querySelectorAll('a[href]')).map((link) => link.getAttribute('href'));
 
-    expect(links).toContain('/');
-    expect(links).toContain('/projects');
+    expect(links).toContain('#work');
+    expect(links).toContain('#about');
+    expect(links).toContain('#contact');
+    expect(links).not.toContain('/projects');
   });
 
   it('renders a CV download control with safe PDF targets', async () => {
@@ -77,8 +77,9 @@ describe('SiteHeader', () => {
     const element = fixture.nativeElement as HTMLElement;
     const mobileNav = element.querySelector('#mobile-nav');
 
-    expect(mobileNav?.textContent).toContain('Home');
-    expect(mobileNav?.textContent).toContain('Projects');
+    expect(mobileNav?.textContent).toContain('Work');
+    expect(mobileNav?.textContent).toContain('About');
+    expect(mobileNav?.textContent).toContain('Contact');
     expect(mobileNav?.querySelector('a[href="https://github.com/AndresALMA"]')).not.toBeNull();
     expect(mobileNav?.querySelector('a[href="https://www.linkedin.com/in/andres-almarcha-775110363/"]')).not.toBeNull();
     expect(mobileNav?.textContent).toContain('Resume');

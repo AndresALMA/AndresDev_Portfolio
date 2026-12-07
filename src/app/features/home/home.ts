@@ -1,6 +1,5 @@
 ﻿import { Component, DestroyRef, OnInit, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 
 import { profilePhotoUrl } from '../../core/data/profile';
 import { ProjectCatalog } from '../../core/services/project-catalog';
@@ -9,7 +8,7 @@ import { Skills } from '../../shared/components/skills/skills';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProjectCard, Skills],
+  imports: [ProjectCard, Skills],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

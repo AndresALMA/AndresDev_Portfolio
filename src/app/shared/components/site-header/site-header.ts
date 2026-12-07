@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { CvDownload } from '../cv-download/cv-download';
 
 @Component({
   selector: 'app-site-header',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, CvDownload],
+  imports: [CommonModule, RouterLink, CvDownload],
   templateUrl: './site-header.html',
   styleUrl: './site-header.css',
 })

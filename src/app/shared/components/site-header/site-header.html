@@ -10,19 +10,22 @@
 
     <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
       <a
-        routerLink="/"
-        routerLinkActive="text-white"
-        [routerLinkActiveOptions]="{ exact: true }"
+        href="#work"
         class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
       >
-        Home
+        Work
       </a>
       <a
-        routerLink="/projects"
-        routerLinkActive="text-white"
+        href="#about"
         class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
       >
-        Projects
+        About
+      </a>
+      <a
+        href="#contact"
+        class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
+      >
+        Contact
       </a>
     </nav>
 
@@ -85,21 +88,25 @@
     <div id="mobile-nav" class="border-t border-white/10 bg-ink/95 px-6 py-4 backdrop-blur md:hidden">
       <nav class="flex flex-col gap-1" aria-label="Mobile">
         <a
-          routerLink="/"
-          routerLinkActive="text-white"
-          [routerLinkActiveOptions]="{ exact: true }"
+          href="#work"
           (click)="closeMenu()"
           class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
         >
-          Home
+          Work
         </a>
         <a
-          routerLink="/projects"
-          routerLinkActive="text-white"
+          href="#about"
           (click)="closeMenu()"
           class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
         >
-          Projects
+          About
+        </a>
+        <a
+          href="#contact"
+          (click)="closeMenu()"
+          class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+        >
+          Contact
         </a>
       </nav>
 

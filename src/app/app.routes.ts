@@ -7,10 +7,5 @@ export const routes: Routes = [
     title: 'AndresDev | Portfolio',
     loadComponent: () => import('./features/home/home').then((module) => module.Home),
   },
-  {
-    path: 'projects',
-    title: 'Projects | AndresDev',
-    loadComponent: () => import('./features/projects/projects').then((module) => module.Projects),
-  },
   { path: '**', redirectTo: '' },
 ];
