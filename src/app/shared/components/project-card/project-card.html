@@ -18,11 +18,13 @@
         [src]="item.videoUrl"
         [attr.aria-label]="'Demo of ' + item.title"
         class="h-full min-h-[260px] w-full bg-black object-cover"
-        controls
+        autoplay
         loop
         muted
         playsinline
-        preload="metadata"
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
       ></video>
     } @else {
       <div class="media-placeholder h-full min-h-[260px] w-full bg-slate-800/60" aria-hidden="true"></div>
