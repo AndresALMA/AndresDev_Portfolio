@@ -33,6 +33,34 @@ function validateCatalog(payload: unknown): readonly Project[] {
         throw new CatalogValidationError(`Project at index ${index} has an invalid ${field}.`);
       }
     }
+
+    // Optional presentation metadata: when present it must be well-formed so the
+    // accordion never renders half-empty labels.
+    for (const field of [
+      'indexLabel',
+      'category',
+      'statusBadge',
+      'stackLabel',
+      'subtitle',
+      'metaRight',
+      'icon',
+      'liveUrl',
+    ] as const) {
+      const value = candidate[field];
+      if (value !== undefined && (typeof value !== 'string' || value.trim() === '')) {
+        throw new CatalogValidationError(`Project at index ${index} has an invalid ${field}.`);
+      }
+    }
+
+    if (candidate['highlights'] !== undefined) {
+      const highlights = candidate['highlights'];
+      const valid =
+        Array.isArray(highlights) &&
+        highlights.every((item) => typeof item === 'string' && item.trim() !== '');
+      if (!valid) {
+        throw new CatalogValidationError(`Project at index ${index} has an invalid highlights.`);
+      }
+    }
   });
 
   return payload as readonly Project[];

@@ -73,6 +73,21 @@ describe('ProjectCatalog', () => {
     expect(service.projects()).toEqual([]);
   });
 
+  it('rejects a malformed presentation field in the catalog', () => {
+    const service = TestBed.inject(ProjectCatalog);
+    const controller = TestBed.inject(HttpTestingController);
+
+    service.load().subscribe();
+
+    const request = controller.expectOne('projects.json');
+    request.flush([{ ...sample, statusBadge: 42, highlights: ['ok', 7] }]);
+
+    expect(service.status()).toBe('failed');
+    expect(service.error()?.code).toBe('catalog-invalid');
+    expect(service.error()?.message).toContain('statusBadge');
+    expect(service.projects()).toEqual([]);
+  });
+
   it('tracks a failed request as a typed error', () => {
     const service = TestBed.inject(ProjectCatalog);
     const controller = TestBed.inject(HttpTestingController);

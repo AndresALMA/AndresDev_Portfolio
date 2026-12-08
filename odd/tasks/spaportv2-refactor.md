@@ -8,6 +8,7 @@
 
 ## Specs
 
+- **S0 — Content source of truth (decision).** The Stitch prototype contributes **design and structure only**. All copy, project data, real stack, tech/tool lists, links, contact channels and metrics come from the **current portfolio** (`public/projects.json`, `src/app/core/data/skills.ts`, `profile.ts`, existing SEO). Stitch's placeholder copy, fake repos/emails and invented stacks/`C#`/`IA` badges are never imported. For technologies/tools, use the most complete **real** set available.
 - **S1 — Design tokens.** `tailwind.config.js` extends with the exact `deco-*` palette (`deco-black #0B0A0D`, `deco-surface #141118`, `deco-surface-elevated #1C1622`, `deco-magenta #096965`, `deco-magenta-deep #05444A`, `deco-magenta-bright #2DD4BF`, `deco-gold #D4AF37`, `deco-ochre #B8860B`, `deco-gold-soft #FAF0C8`, `deco-ivory #FBF7F4`, `deco-muted #CBE5E6`, `deco-border-gold #7D6320`, `deco-success #34D399`), font families (`Cinzel` display/headline, `Commissioner` title/body/label, `Red Hat Mono` mono), the display/headline/title/body/label/mono font-size scale, gutter/section/page-margin spacing, borderRadius scale, and `state-change` 150ms duration.
 - **S2 — Document shell.** `src/index.html`: `<html lang="es" class="scroll-smooth">`, `theme-color #0B0A0D`, body `bg-deco-black text-deco-ivory font-body antialiased`, Google Fonts (Cinzel 600/700/800, Commissioner 400/500/600/700, Red Hat Mono 500) + Material Symbols Outlined, SEO layer kept and made coherent with the Spanish default (`og:locale es_AR`, JSON-LD `inLanguage` `es`).
 - **S3 — Base utilities.** `src/styles.css` adds the `.material-symbols-outlined` base utility. No inline `<style>` blocks or `style="..."` in components (locked by `app.spec.ts`).
@@ -26,7 +27,7 @@
 | ID | Task | Specs | Route | Status |
 | :-- | :--- | :--- | :--- | :--- |
 | T1 | Assets + design system (tailwind tokens, index.html shell, styles.css) | S1–S4, S11 | inline | in progress |
-| T2 | Models, catalog, i18n (`LocaleService`) | S5, S6 | inline | pending |
+| T2 | Models, catalog, i18n (`LocaleService`) | S5, S6 | inline | done |
 | T3 | Header, footer, whatsapp float | S7, S10 | inline | pending |
 | T4 | Home: hero, projects accordion, engineering, contact | S8, S9, S10 | delegated/inline | pending |
 | T5 | Tests, SSR/prerender verification, budgets | S11, S12 | inline | pending |
@@ -35,4 +36,6 @@
 
 - **L1 (user, verbatim):** "quiero comenzar a refactorizar este proyecto de acuerdo a lo que tenemos en la carpeta C:\Users\Usuario\Desktop\AndresDev_Portfolio\design-sandbox\proyecto stitch"
 - **L2 (decision):** Language strategy = bilingual with `ES / EN` toggle, Spanish default (`LocaleService` with Signals). Chosen by the user.
-- **L3 (T1 progress):** The Stitch asset URLs (`lh3.googleusercontent.com/aida/...`) no longer resolve — they return a Google sign-in HTML page (verified: downloaded bytes started with `<!doctype html>`). Replaced the marble with a self-contained procedural SVG at `/textures/black-marble.svg`. The 3 specialty photos will be resolved in T4 with real material (project posters/icons) rather than fake AI imagery, per S12 (real data only). Legacy `ink/muted/accent` tokens kept temporarily until components migrate (end of T4) to avoid intermediate visual regressions.
+- **L3 (T1 assets):** The Stitch asset URLs (`lh3.googleusercontent.com/aida/...`) no longer resolve — they return a Google sign-in HTML page (verified: downloaded bytes started with `<!doctype html>`). Replaced the marble with a self-contained procedural SVG at `/textures/black-marble.svg`; the hero keeps the real `/hero/tup.jpg`. Specialty imagery will use real material (project posters/icons) in T4, per S12.
+- **L4 (decision, user):** "la info del proyecto stitch no es la que corresponde... la información que corresponde es la que tenemos actualmente en nuestro portfolio... en cuanto a tecnologías y herramientas es el que esté más completo". Encoded as S0: Stitch = design/structure only; content/stack/links = current portfolio; tech lists = most complete real set.
+- **L5 (T2 done):** Added `models/portfolio.ts` (`SectionId`, `VideoMode`, `Locale`, `NavItem`, `VideoItem`), extended `Project` with optional presentation fields, hardened `validateCatalog()` for those fields, and added `LocaleService` (signal locale, SSR-safe `<html lang>` sync, `cvPath()`, `buildWhatsAppLink()`). New specs: `locale.spec.ts` (5) + 1 catalog case. `npm test` 40/40, `npm run build` green.
