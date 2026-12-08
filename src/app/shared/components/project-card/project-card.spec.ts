@@ -120,10 +120,13 @@ describe('ProjectCard', () => {
     expect(video?.hasAttribute('controls')).toBe(false);
     expect(video?.hasAttribute('autoplay')).toBe(true);
     expect(video?.hasAttribute('loop')).toBe(true);
-    expect(video?.hasAttribute('muted')).toBe(true);
+    expect((video as HTMLVideoElement).muted).toBe(true);
+    expect((video as HTMLVideoElement).defaultMuted).toBe(true);
     expect(video?.hasAttribute('playsinline')).toBe(true);
     expect(video?.hasAttribute('disablepictureinpicture')).toBe(true);
     expect(video?.hasAttribute('disableremoteplayback')).toBe(true);
     expect(video?.getAttribute('preload')).toBe('auto');
+    expect(element.textContent).not.toContain('Open video');
+    expect(element.querySelector(`a[href="${withVideo.videoUrl}"]`)).toBeNull();
   });
 });

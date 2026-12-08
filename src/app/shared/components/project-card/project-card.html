@@ -15,7 +15,10 @@
       />
     } @else if (item.videoUrl) {
       <video
+        #demoVideo
+        [muted]="true"
         [src]="item.videoUrl"
+        [attr.poster]="item.posterUrl ?? null"
         [attr.aria-label]="'Demo of ' + item.title"
         class="h-full min-h-[260px] w-full bg-black object-cover"
         autoplay
@@ -25,6 +28,9 @@
         preload="auto"
         disablepictureinpicture
         disableremoteplayback
+        (loadedmetadata)="playVideo(demoVideo)"
+        (loadeddata)="playVideo(demoVideo)"
+        (canplay)="playVideo(demoVideo)"
       ></video>
     } @else {
       <div class="media-placeholder h-full min-h-[260px] w-full bg-slate-800/60" aria-hidden="true"></div>
@@ -91,17 +97,6 @@
           class="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
         >
           View repo <span aria-hidden="true">-&gt;</span>
-        </a>
-      }
-      @if (item.videoUrl) {
-        <a
-          [href]="item.videoUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          [attr.aria-label]="'Open ' + item.title + ' demo video in a new tab'"
-          class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white hover:underline"
-        >
-          Open video
         </a>
       }
     </div>

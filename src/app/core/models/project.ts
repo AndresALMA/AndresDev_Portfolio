@@ -13,6 +13,7 @@ export interface Project {
   readonly url?: ProjectUrl;
   readonly imageUrl?: ProjectUrl;
   readonly videoUrl?: ProjectUrl;
+  readonly posterUrl?: ProjectUrl;
 }
 
 export type ProjectCatalogStatus = 'loading' | 'ready' | 'failed';
