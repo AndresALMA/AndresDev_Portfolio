@@ -1,3 +1,22 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Material Symbols Outlined base utility (spaportv2).
+   Deliberately outside @layer so Tailwind never tree-shakes it: the icon class
+   must exist in the bundled CSS even before the first icon is rendered.
+   Kept global so components stay free of inline <style> blocks. */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  vertical-align: middle;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  overflow: hidden;
+  user-select: none;
+}
