@@ -126,6 +126,9 @@ describe('ProjectCard', () => {
     expect(video?.hasAttribute('disablepictureinpicture')).toBe(true);
     expect(video?.hasAttribute('disableremoteplayback')).toBe(true);
     expect(video?.getAttribute('preload')).toBe('auto');
+    // Videos must fit inside the media frame instead of being cropped.
+    expect(video?.getAttribute('class')).toContain('object-contain');
+    expect(video?.getAttribute('class')).not.toContain('object-cover');
     expect(element.textContent).not.toContain('Open video');
     expect(element.querySelector(`a[href="${withVideo.videoUrl}"]`)).toBeNull();
   });
