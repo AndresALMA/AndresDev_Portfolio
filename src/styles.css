@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Material Symbols Outlined base utility (spaportv2).
+/* Material Symbols Outlined base utility.
    Deliberately outside @layer so Tailwind never tree-shakes it: the icon class
    must exist in the bundled CSS even before the first icon is rendered.
    Kept global so components stay free of inline <style> blocks. */
@@ -19,4 +19,91 @@
     'opsz' 24;
   overflow: hidden;
   user-select: none;
+}
+
+/* Infinite horizontal marquee for the light tech stack strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Floating glass card with animated purple star streaks (Hero) */
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+.star-border-glass {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 1px;
+}
+
+.star-border-glass .border-gradient-bottom {
+  position: absolute;
+  width: 300%;
+  height: 50%;
+  opacity: 0.85;
+  bottom: -11px;
+  right: -250%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a855f7, transparent 20%);
+  animation: star-movement-bottom 4s linear infinite alternate;
+  z-index: 0;
+}
+
+.star-border-glass .border-gradient-top {
+  position: absolute;
+  width: 300%;
+  height: 50%;
+  opacity: 0.85;
+  top: -10px;
+  left: -250%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a855f7, transparent 20%);
+  animation: star-movement-top 4s linear infinite alternate;
+  z-index: 0;
+}
+
+.star-border-glass .inner-content {
+  position: relative;
+  z-index: 1;
+  background: rgba(9, 9, 11, 0.6);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(63, 63, 70, 0.4);
+  border-radius: 20px;
+  padding: 24px;
 }
