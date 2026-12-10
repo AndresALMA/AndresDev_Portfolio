@@ -3,12 +3,12 @@
 <article
   [id]="item.id"
   [class]="
-    cardTheme.stickyClass + ' ' + cardTheme.cardBg +
+    cardTheme.cardBg +
     ' group overflow-hidden rounded-[30px] border border-white/20 text-white shadow-[0_20px_50px_rgba(0,0,0,0.28)] transition-transform duration-300 hover:scale-[1.01]'
   "
 >
   <!-- Top Gradient Visual Banner -->
-  <div [class]="cardTheme.headerBg + ' relative flex h-[140px] items-center justify-between overflow-hidden p-6 sm:h-[170px] sm:p-8'">
+  <div [class]="cardTheme.headerBg + ' relative flex h-[48px] items-start justify-between gap-4 overflow-hidden px-4 pb-1 pt-1 sm:h-[56px] sm:px-5'">
     <svg
       class="pointer-events-none absolute inset-0 h-full w-full opacity-20"
       viewBox="0 0 800 200"
@@ -20,47 +20,20 @@
       <path d="M0 175C190 95 310 225 470 145C630 65 720 185 800 125" stroke="white" stroke-width="1.5" />
     </svg>
 
-    <div class="relative z-10 flex min-w-0 items-center gap-4 sm:gap-5">
-      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/15 backdrop-blur-md sm:h-16 sm:w-16">
-        <span class="material-symbols-outlined text-2xl text-white sm:text-3xl" aria-hidden="true">
+    <div class="relative z-10 flex min-w-0 items-center gap-2.5 sm:gap-3">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/30 bg-white/15 backdrop-blur-md sm:h-9 sm:w-9">
+        <span class="material-symbols-outlined text-base text-white sm:text-lg" aria-hidden="true">
           {{ item.icon ?? 'code' }}
         </span>
       </div>
-      <div class="min-w-0">
-        <p class="truncate font-mono text-[10px] font-bold uppercase tracking-widest text-white/80 sm:text-xs">
-          {{ item.metaRight ?? item.indexLabel ?? ('0' + (index() + 1)) }}
-        </p>
-        <h3 class="mt-1 truncate text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          {{ item.title }}
-        </h3>
-      </div>
+      <h3 class="min-w-0 truncate text-2xl leading-none font-extrabold tracking-tight text-white sm:text-3xl sm:leading-none">
+        {{ item.title }}
+      </h3>
     </div>
 
-    <!-- Tilted Glass Terminal Mini-Mockups -->
-    <div class="relative z-10 hidden items-center gap-3 sm:flex" aria-hidden="true">
-      <div class="w-36 -rotate-2 rounded-xl border border-white/20 bg-black/50 p-3 font-mono text-[10px] backdrop-blur-md transition-transform duration-300 group-hover:rotate-0">
-        <div class="flex items-center justify-between text-emerald-400">
-          <span>{{ item.statusBadge ?? 'Live repo' }}</span>
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-        </div>
-        <div class="mt-2 h-1.5 w-3/4 rounded-full bg-white/20"></div>
-        <div class="mt-1.5 h-1.5 w-1/2 rounded-full bg-white/10"></div>
-        <p class="mt-2.5 truncate text-white/75">{{ cardTheme.statusLabel }}</p>
-      </div>
-
-      <div class="w-36 rotate-2 rounded-xl border border-white/20 bg-black/55 p-3 font-mono text-[10px] backdrop-blur-md transition-transform duration-300 group-hover:rotate-0">
-        <div class="flex items-center justify-between text-white/80">
-          <span>{{ item.category ?? 'Project' }}</span>
-          <span [class]="cardTheme.accentPill">UTN</span>
-        </div>
-        <div class="mt-2 rounded-md border border-white/15 bg-black/50 px-2 py-1 text-[9px] text-white/80">
-          &gt; {{ item.tech.slice(0, 2).join(' · ') }}
-        </div>
-        <div class="mt-2 rounded-md bg-white py-1 text-center text-[9px] font-extrabold text-black">
-          {{ locale.locale() === 'es' ? 'Ver código' : 'View code' }}
-        </div>
-      </div>
-    </div>
+    <p class="relative z-10 shrink-0 font-mono text-[10px] font-bold uppercase tracking-widest text-white/70 sm:text-xs">
+      {{ item.metaRight ?? item.indexLabel ?? ('0' + (index() + 1)) }}
+    </p>
   </div>
 
   <!-- Card Body -->
