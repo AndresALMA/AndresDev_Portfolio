@@ -17,3 +17,13 @@ export interface VideoItem {
   readonly posterUrl: string;
   readonly videoUrl?: string;
 }
+
+export interface SpecialtyItem {
+  readonly id: string;
+  readonly icon: string;
+  readonly title: string;
+  readonly description: string;
+  readonly imageUrl: string;
+  readonly ctaLabel: string;
+  readonly ctaHref: string;
+}

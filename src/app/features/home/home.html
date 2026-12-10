@@ -1,130 +1,336 @@
-﻿<section class="flex flex-col gap-12 py-8 sm:py-12" id="home">
-  <div class="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:items-stretch">
-    <aside class="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70">
-      <div class="h-[320px] bg-slate-800 sm:h-[360px]">
-        @if (profilePhotoUrl) {
+﻿<section
+  class="relative flex min-h-[95vh] flex-col justify-between overflow-hidden bg-black pb-12 pt-24 text-white lg:pt-36"
+  id="inicio"
+  aria-labelledby="home-hero-heading"
+>
+  <!-- Ambient glows & giant background watermark -->
+  <div
+    class="pointer-events-none absolute right-[8%] top-[18%] h-[340px] w-[340px] rounded-full bg-purple-600/15 opacity-70 blur-[100px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute right-[20%] top-[34%] h-[280px] w-[280px] rounded-full bg-indigo-600/10 opacity-70 blur-[80px]"
+    aria-hidden="true"
+  ></div>
+  <p
+    class="pointer-events-none absolute bottom-[16%] left-4 select-none text-[16vw] font-black uppercase leading-none tracking-tighter text-white/[0.08] sm:left-6"
+    aria-hidden="true"
+  >
+    ANDRES
+  </p>
+
+  <!-- Right-aligned portrait with smooth bottom/side fade -->
+  <div
+    class="pointer-events-none absolute inset-y-0 right-0 hidden w-full max-w-[540px] lg:block xl:max-w-[620px]"
+    aria-hidden="true"
+  >
+    <img
+      [src]="profilePhotoUrl"
+      alt="Andres Almarcha"
+      class="h-full w-full object-cover object-[center_20%] opacity-85"
+      width="720"
+      height="900"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-transparent"></div>
+  </div>
+
+  <!-- Foreground content -->
+  <div class="relative z-10 mx-auto w-full max-w-[1400px] px-6 md:px-12">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="mb-4 text-sm font-medium text-zinc-300 sm:text-base">
+          @if (locale.locale() === 'es') {
+            Hola 👋 soy Andres Almarcha
+          } @else {
+            Hi 👋 I'm Andres Almarcha
+          }
+        </p>
+
+        <h1
+          id="home-hero-heading"
+          class="text-5xl font-black uppercase leading-[1.02] tracking-tighter text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+        >
+          Full-Stack
+          <span class="block">Engineer</span>
+        </h1>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#contacto"
+            class="inline-flex items-center rounded-full bg-white px-8 py-4 text-sm font-bold text-black shadow-[0_0_20px_rgba(255,255,255,0.15)] transition hover:bg-zinc-200 hover:shadow-[0_0_25px_rgba(255,255,255,0.35)] sm:text-base"
+          >
+            {{ locale.locale() === 'es' ? 'Hablemos' : "Let's talk" }}
+          </a>
+          <a
+            href="#proyectos"
+            class="inline-flex items-center rounded-full border border-white/25 bg-white/5 px-7 py-4 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/15 sm:text-base"
+          >
+            {{ locale.locale() === 'es' ? 'Ver proyectos' : 'See projects' }}
+          </a>
+        </div>
+
+        <!-- Mobile portrait fallback -->
+        <div class="relative mt-8 overflow-hidden rounded-3xl border border-white/15 lg:hidden">
           <img
             [src]="profilePhotoUrl"
             alt="Andres Almarcha"
-            class="h-full w-full object-cover object-[center_20%]"
+            class="h-[320px] w-full object-cover object-[center_20%]"
             width="720"
-            height="720"
-            fetchpriority="high"
+            height="900"
           />
-        } @else {
-          <div class="flex h-full items-center justify-center text-slate-400">Profile photo</div>
-        }
-      </div>
-      <div class="space-y-4 p-6">
-        <div>
-          <p class="text-2xl font-bold text-white">Andres Almarcha</p>
-          <p class="mt-1 font-semibold text-blue-300">Junior Full-Stack Developer</p>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
         </div>
-        <dl class="grid gap-3 text-sm">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3">
-            <dt class="text-xs text-slate-400">Location</dt>
-            <dd class="mt-1 text-slate-100">Argentina</dd>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3">
-            <dt class="text-xs text-slate-400">Education</dt>
-            <dd class="mt-1 text-slate-100">UTN — Programming III &amp; IV</dd>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3">
-            <dt class="text-xs text-slate-400">Looking for</dt>
-            <dd class="mt-1 text-slate-100">First junior developer role</dd>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3">
-            <dt class="text-xs text-slate-400">Stack focus</dt>
-            <dd class="mt-1 text-slate-100">Angular · TypeScript · Spring Boot · Node.js</dd>
-          </div>
-        </dl>
-      </div>
-    </aside>
-
-    <div class="flex flex-col justify-center py-2">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Portfolio</p>
-      <h1 class="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-6xl">
-        I build end-to-end web products that are clear, typed and real.
-      </h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-400">
-        I’m a programming student at UTN focused on building usable interfaces and solid backends.
-        I like making technical decisions explicit and backing them with working code.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <span class="rounded-full border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm text-slate-200">Argentina</span>
-        <span class="rounded-full border border-slate-700 bg-slate-900/60 px-3 py-2 text-sm text-slate-200">UTN Programming III &amp; IV</span>
-        <span class="rounded-full border border-emerald-700/60 bg-emerald-950/40 px-3 py-2 text-sm text-emerald-200">Open to junior opportunities</span>
-      </div>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#work" class="inline-flex w-fit rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500">
-          See my work
-        </a>
-        <a href="#contact" class="inline-flex w-fit rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">
-          Contact
-        </a>
-        <a href="https://github.com/AndresALMA" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">
-          GitHub
-        </a>
       </div>
 
-      <div class="mt-10 grid gap-4 sm:grid-cols-3">
-        <article class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-          <p class="text-2xl font-bold text-white">3 projects</p>
-          <p class="mt-2 text-sm text-slate-400">End-to-end work with demo and source code.</p>
-        </article>
-        <article class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-          <p class="text-2xl font-bold text-white">Front + Back</p>
-          <p class="mt-2 text-sm text-slate-400">Angular/React UIs and Spring/Node APIs.</p>
-        </article>
-        <article class="rounded-xl border border-slate-800 bg-slate-900/60 p-5">
-          <p class="text-2xl font-bold text-white">Real data</p>
-          <p class="mt-2 text-sm text-slate-400">PostgreSQL, MongoDB, Redis and Neo4j.</p>
-        </article>
+      <!-- Floating Star-Border Glass Tech Card -->
+      <div class="hidden lg:col-span-5 lg:flex lg:-ml-24 lg:items-center lg:justify-start xl:-ml-32">
+        <div class="star-border-glass max-w-[280px] shadow-2xl">
+          <span class="border-gradient-bottom" aria-hidden="true"></span>
+          <span class="border-gradient-top" aria-hidden="true"></span>
+          <div class="inner-content">
+            <p class="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-purple-300">
+              {{ locale.locale() === 'es' ? 'Stack Principal' : 'Core Stack' }}
+            </p>
+            <div class="grid grid-cols-4 gap-3">
+              @for (skill of heroTechGrid; track skill.id) {
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 p-2 transition-transform hover:scale-110"
+                  [title]="skill.name"
+                >
+                  <img
+                    [src]="'/logos/' + skill.logo"
+                    [alt]="skill.name + ' logo'"
+                    class="h-6 w-6 object-contain"
+                    width="24"
+                    height="24"
+                  />
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row: bio + real metrics -->
+    <div class="mt-14 grid items-end gap-8 border-t border-white/10 pt-8 lg:mt-20 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="max-w-lg text-sm leading-relaxed text-zinc-400 md:text-base">
+          @if (locale.locale() === 'es') {
+            Estudiante de Programación en la UTN (Argentina). Construyo productos web end-to-end: interfaces claras, APIs sólidas y datos reales respaldados por código.
+          } @else {
+            Programming student at UTN (Argentina). I build end-to-end web products: clear interfaces, solid APIs, and real data backed by working code.
+          }
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 lg:col-span-6">
+        <div>
+          <p class="text-2xl font-extrabold text-white md:text-3xl">3+</p>
+          <p class="mt-1 text-xs text-zinc-400">
+            {{ locale.locale() === 'es' ? 'Proyectos completos' : 'Full-stack projects' }}
+          </p>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-white md:text-3xl">6+</p>
+          <p class="mt-1 text-xs text-zinc-400">
+            {{ locale.locale() === 'es' ? 'Tecnologías core' : 'Core technologies' }}
+          </p>
+        </div>
+        <div>
+          <p class="text-2xl font-extrabold text-white md:text-3xl">100%</p>
+          <p class="mt-1 text-xs text-zinc-400">
+            {{ locale.locale() === 'es' ? 'Código real & APIs' : 'Real code & APIs' }}
+          </p>
+        </div>
       </div>
     </div>
   </div>
-
-  <section id="work" aria-labelledby="featured-projects-heading" class="scroll-mt-28 space-y-6 border-t border-slate-800 pt-12">
-    <header class="space-y-2">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Featured work</p>
-      <h2 id="featured-projects-heading" class="text-3xl font-semibold text-white">Project case studies</h2>
-      <p class="max-w-3xl text-sm leading-relaxed text-slate-400">Real projects with code, demos and technical decisions. Each one explains the problem, the approach and the evidence.</p>
-    </header>
-
-    @if (featuredProjects().length > 0) {
-      <div class="grid gap-6">
-        @for (project of featuredProjects(); track project.id) {
-          <app-project-card [project]="project" />
-        }
-      </div>
-    } @else {
-      <p class="rounded-xl border border-dashed border-slate-700 p-8 text-sm text-slate-400">Projects are loading...</p>
-    }
-  </section>
-
-  <section id="about" aria-labelledby="about-heading" class="grid scroll-mt-28 gap-6 border-t border-slate-800 pt-12 lg:grid-cols-2">
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">About</p>
-      <h2 id="about-heading" class="mt-3 text-2xl font-semibold text-white">How I work</h2>
-      <div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-        <p>I’m Andres, a programming student at UTN (Argentina). I like building products that feel solid: typed code, clear data models, and interfaces that are easy to use.</p>
-        <p>I’ve worked across frontend and backend — from Angular/React UIs to Spring Boot/Node APIs and SQL/NoSQL databases.</p>
-        <p><strong class="text-white">What I’m looking for:</strong> a junior role where I can ship real features, learn from a team, and grow as a developer.</p>
-      </div>
-    </div>
-
-    <div id="contact" class="scroll-mt-28 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Contact</p>
-      <h2 class="mt-3 text-2xl font-semibold text-white">Let’s talk</h2>
-      <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">Want to talk about a junior role or a project? The fastest way to reach me is LinkedIn or WhatsApp.</p>
-      <div class="mt-6 space-y-3 text-sm text-slate-200">
-        <p><span class="text-slate-400">LinkedIn:</span> <a class="font-semibold text-accent hover:underline" href="https://www.linkedin.com/in/andres-almarcha-775110363/" target="_blank" rel="noopener noreferrer">andres-almarcha</a></p>
-        <p><span class="text-slate-400">GitHub:</span> <a class="font-semibold text-accent hover:underline" href="https://github.com/AndresALMA" target="_blank" rel="noopener noreferrer">AndresALMA</a></p>
-        <p><span class="text-slate-400">WhatsApp:</span> <a class="font-semibold text-accent hover:underline" href="https://wa.me/3515201040" target="_blank" rel="noopener noreferrer">+54 351 520 1040</a></p>
-        <p><span class="text-slate-400">CV:</span> <a class="font-semibold text-accent hover:underline" href="/cv-en.pdf" target="_blank" rel="noopener noreferrer">Download CV (EN)</a> <span class="text-slate-500">/</span> <a class="font-semibold text-accent hover:underline" href="/cv-es.pdf" target="_blank" rel="noopener noreferrer">ES</a></p>
-      </div>
-    </div>
-  </section>
-
-  <app-skills />
 </section>
+
+<!-- Light Marquee Section -->
+<section
+  class="overflow-hidden border-t border-zinc-200/80 bg-[#fafafa] py-12 text-zinc-900 md:py-16"
+  aria-label="Tools and technologies marquee"
+>
+  <p class="mb-8 px-6 text-center text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 md:text-sm">
+    {{ locale.locale() === 'es' ? 'HERRAMIENTAS & TECNOLOGÍAS QUE DOMINO' : 'TOOLS & TECHNOLOGIES I WORK WITH' }}
+  </p>
+
+  <div class="relative w-full overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#fafafa] to-transparent sm:w-36"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#fafafa] to-transparent sm:w-36"
+      aria-hidden="true"
+    ></div>
+
+    <div class="animate-marquee items-center py-2">
+      @for (pass of [0, 1]; track pass) {
+        <div class="flex shrink-0 items-center" [attr.aria-hidden]="pass === 1 ? 'true' : null">
+          @for (skill of marqueeSkills; track skill.id) {
+            <div
+              class="mx-2.5 flex h-20 w-20 shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl border border-zinc-200/70 bg-white p-2 shadow-sm transition-transform duration-200 hover:scale-110 md:mx-3 md:h-24 md:w-24"
+            >
+              <img
+                [src]="'/logos/' + skill.logo"
+                [alt]="pass === 0 ? skill.name : ''"
+                class="h-8 w-8 object-contain md:h-9 md:w-9"
+                width="36"
+                height="36"
+                loading="lazy"
+              />
+              <span class="max-w-full truncate px-1 text-[10px] font-semibold text-zinc-700 md:text-[11px]">
+                {{ skill.name }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects (Sticky Stacked Cards on #fafafa) -->
+<section
+  id="proyectos"
+  aria-labelledby="featured-projects-heading"
+  class="overflow-visible bg-[#fafafa] py-16 text-zinc-900 md:py-24"
+>
+  <div class="mx-auto mb-12 max-w-[1400px] px-6 text-center md:mb-16">
+    <h2 id="featured-projects-heading" class="text-4xl font-black tracking-tight text-zinc-900 md:text-6xl">
+      @if (locale.locale() === 'es') {
+        <span class="text-zinc-400">Proyectos</span> Destacados
+      } @else {
+        <span class="text-zinc-400">Featured</span> Projects
+      }
+    </h2>
+    <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 md:text-base">
+      {{ locale.locale() === 'es'
+        ? 'Casos reales con código, demos en video y decisiones técnicas explícitas.'
+        : 'Real case studies with code, live video demos, and explicit technical decisions.' }}
+    </p>
+  </div>
+
+  <div class="mx-auto max-w-[1060px] space-y-10 px-4 pb-20 sm:px-6 md:space-y-16">
+    @if (featuredProjects().length > 0) {
+      @for (project of featuredProjects(); track project.id) {
+        <app-project-card
+          [project]="project"
+          [index]="$index"
+          [expanded]="expandedIndex() === $index"
+          (toggled)="toggleProject($index)"
+        />
+      }
+    } @else {
+      <p class="rounded-3xl border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-500">
+        {{ locale.locale() === 'es' ? 'Los proyectos se están cargando...' : 'Projects are loading...' }}
+      </p>
+    }
+  </div>
+</section>
+
+<app-engineering-showcase />
+
+<!-- Philosophy & Contact Banner on #fafafa -->
+<section id="contacto" aria-labelledby="contact-heading" class="bg-[#fafafa] px-4 py-12 text-zinc-900 sm:px-6 md:py-16">
+  <div class="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] border border-white/20 bg-gradient-to-r from-[#130b30] via-[#1e104b] to-[#0c183d] p-6 text-white shadow-2xl md:p-10">
+    <!-- Subtle Blueprint SVG background -->
+    <svg
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-15"
+      viewBox="0 0 1200 420"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M0 80H1200M0 210H1200M0 340H1200M240 0V420M600 0V420M960 0V420" stroke="white" stroke-width="0.6" stroke-dasharray="4 6" />
+      <circle cx="960" cy="210" r="140" stroke="white" stroke-width="0.8" stroke-dasharray="6 6" />
+      <text x="48" y="64" fill="white" font-family="monospace" font-size="12">clean_code &gt; complexity</text>
+      <text x="620" y="388" fill="white" font-family="monospace" font-size="12">build. ship. iterate.</text>
+    </svg>
+
+    <div class="relative z-10 grid items-center gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center rounded-full border border-purple-400/30 bg-purple-500/20 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-purple-300">
+          {{ locale.locale() === 'es' ? 'Filosofía de Desarrollo' : 'Engineering Philosophy' }}
+        </span>
+
+        <h2 id="contact-heading" class="mt-5 text-xl font-black leading-[1.15] tracking-tight text-white sm:text-3xl lg:text-4xl">
+          {{ locale.locale() === 'es'
+            ? 'Código claro, decisiones explícitas, productos reales.'
+            : 'Clear code, explicit decisions, real products.' }}
+        </h2>
+
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+          @if (locale.locale() === 'es') {
+            Soy Andres, estudiante de programación en la UTN (Argentina). Me interesa construir software sólido: código tipado, modelos de datos claros e interfaces fáciles de usar. Busco un rol junior donde entregar features reales y crecer en equipo.
+          } @else {
+            I'm Andres, a programming student at UTN (Argentina). I build solid software: typed code, clear data models, and usable interfaces. Looking for a junior role to ship real features and grow with a team.
+          }
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-5">
+          <a
+            href="https://wa.me/3515201040"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-black transition hover:bg-zinc-200"
+          >
+            {{ locale.locale() === 'es' ? 'Creemos algo juntos' : "Let's build together" }}
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <span class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-200">
+            <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>
+            {{ locale.locale() === 'es' ? 'Disponible para oportunidades junior' : 'Open to junior opportunities' }}
+          </span>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-4 text-xs font-semibold text-zinc-300">
+          <a class="underline decoration-white/30 underline-offset-4 hover:text-white" href="https://www.linkedin.com/in/andres-almarcha-775110363/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">·</span>
+          <a class="underline decoration-white/30 underline-offset-4 hover:text-white" href="https://github.com/AndresALMA" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <span>
+            CV:
+            <a class="underline decoration-white/30 underline-offset-4 hover:text-white" href="/cv-es.pdf" target="_blank" rel="noopener noreferrer">ES</a>
+            /
+            <a class="underline decoration-white/30 underline-offset-4 hover:text-white" href="/cv-en.pdf" target="_blank" rel="noopener noreferrer">EN</a>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Glass Terminal Card -->
+      <div class="lg:col-span-5">
+        <div class="relative mx-auto max-w-[400px] overflow-hidden rounded-3xl border border-white/15 bg-black/50 shadow-2xl">
+          <img
+            src="/specialties/backend.jpg"
+            alt=""
+            aria-hidden="true"
+            class="h-[200px] w-full object-cover opacity-80 sm:h-[230px]"
+            width="640"
+            height="360"
+            loading="lazy"
+          />
+          <div class="border-t border-white/10 bg-black/80 p-4 font-mono text-xs backdrop-blur-md">
+            <div class="flex items-center justify-between text-zinc-400">
+              <span>andres&#64;portfolio</span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Online
+              </span>
+            </div>
+            <p class="mt-2 text-white">
+              &gt; Angular · Spring Boot · Node.js · SQL/NoSQL
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-skills />

@@ -1,6 +1,7 @@
 ﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { skillById } from '../../../core/data/skills';
+import { LocaleService } from '../../../core/services/locale';
 import { Project } from '../../../core/models/project';
 import { ProjectCard } from './project-card';
 
@@ -16,6 +17,11 @@ const sample: Project = {
   pending: ['[PLACEHOLDER] project URL'],
   url: 'https://example.com/demo',
   imageUrl: 'https://example.com/demo.png',
+  indexLabel: '01 // DEMO',
+  category: 'Full-Stack',
+  statusBadge: 'Live repo',
+  stackLabel: 'Angular / Spring Boot',
+  highlights: ['Built the full stack.', 'Shipped a typed model.'],
 };
 
 describe('ProjectCard', () => {
@@ -26,8 +32,11 @@ describe('ProjectCard', () => {
       imports: [ProjectCard],
     }).compileComponents();
 
+    TestBed.inject(LocaleService).setLocale('en');
     fixture = TestBed.createComponent(ProjectCard);
     fixture.componentRef.setInput('project', sample);
+    fixture.componentRef.setInput('index', 0);
+    fixture.componentRef.setInput('expanded', true);
     await fixture.whenStable();
   });
 
@@ -54,7 +63,7 @@ describe('ProjectCard', () => {
   });
 
   it('renders a real external link with a safe target and rel', () => {
-    const link = (fixture.nativeElement as HTMLElement).querySelector('a');
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a[href]');
 
     expect(link?.getAttribute('href')).toBe(sample.url);
     expect(link?.getAttribute('target')).toBe('_blank');
@@ -62,16 +71,17 @@ describe('ProjectCard', () => {
     expect(link?.getAttribute('rel')).toContain('noreferrer');
   });
 
-  it('gives the image a non-empty alt text', () => {
-    const image = (fixture.nativeElement as HTMLElement).querySelector('img');
+  it('gives the case-study image a non-empty alt text', () => {
+    const image = (fixture.nativeElement as HTMLElement).querySelector('img[alt^="Screenshot of"]');
 
+    expect(image).not.toBeNull();
     expect(image?.getAttribute('alt')).toBe(`Screenshot of ${sample.title}`);
   });
 
-  it('uses a link text that names the project', () => {
-    const link = (fixture.nativeElement as HTMLElement).querySelector('a');
+  it('uses a link text that names the action', () => {
+    const link = (fixture.nativeElement as HTMLElement).querySelector('a[href]');
 
-    expect(link?.textContent).toContain('View repo');
+    expect(link?.textContent).toContain('View code');
   });
 
   it('highlights every pending field so missing information is visible', () => {
@@ -94,11 +104,12 @@ describe('ProjectCard', () => {
     };
     const pendingFixture = TestBed.createComponent(ProjectCard);
     pendingFixture.componentRef.setInput('project', pending);
+    pendingFixture.componentRef.setInput('expanded', true);
     await pendingFixture.whenStable();
     const element = pendingFixture.nativeElement as HTMLElement;
 
     expect(element.querySelector('.media-placeholder')).not.toBeNull();
-    expect(element.querySelector('a')).toBeNull();
+    expect(element.querySelector('a[href]')).toBeNull();
     expect(element.querySelector('[data-pending]')).toBeNull();
   });
 
@@ -107,16 +118,17 @@ describe('ProjectCard', () => {
       ...sample,
       imageUrl: undefined,
       videoUrl: 'https://example.com/demo.mp4',
+      posterUrl: 'https://example.com/demo.jpg',
     };
     const videoFixture = TestBed.createComponent(ProjectCard);
     videoFixture.componentRef.setInput('project', withVideo);
+    videoFixture.componentRef.setInput('expanded', true);
     await videoFixture.whenStable();
     const element = videoFixture.nativeElement as HTMLElement;
     const video = element.querySelector('video');
 
     expect(video?.getAttribute('src')).toBe(withVideo.videoUrl);
     expect(element.querySelector('.media-placeholder')).toBeNull();
-    // Must match the known-good state (cfcc5b8): autoplay, no controls, no browser PiP/cast overlay.
     expect(video?.hasAttribute('controls')).toBe(false);
     expect(video?.hasAttribute('autoplay')).toBe(true);
     expect(video?.hasAttribute('loop')).toBe(true);
@@ -126,10 +138,38 @@ describe('ProjectCard', () => {
     expect(video?.hasAttribute('disablepictureinpicture')).toBe(true);
     expect(video?.hasAttribute('disableremoteplayback')).toBe(true);
     expect(video?.getAttribute('preload')).toBe('auto');
-    // Videos must fit inside the media frame instead of being cropped.
     expect(video?.getAttribute('class')).toContain('object-contain');
     expect(video?.getAttribute('class')).not.toContain('object-cover');
     expect(element.textContent).not.toContain('Open video');
     expect(element.querySelector(`a[href="${withVideo.videoUrl}"]`)).toBeNull();
+  });
+
+  it('keeps the card summary visible and toggles only the demo panel', async () => {
+    const collapsed = TestBed.createComponent(ProjectCard);
+    collapsed.componentRef.setInput('project', sample);
+    collapsed.componentRef.setInput('expanded', false);
+    let toggled = 0;
+    collapsed.componentInstance.toggled.subscribe(() => {
+      toggled += 1;
+    });
+    await collapsed.whenStable();
+    const element = collapsed.nativeElement as HTMLElement;
+    const button = element.querySelector('button[aria-expanded]');
+
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    expect(button?.getAttribute('aria-controls')).toBe(`project-panel-${sample.id}`);
+    expect(element.querySelector(`#project-panel-${sample.id}`)).toBeNull();
+    expect(element.querySelector('[data-tech]')).not.toBeNull();
+    button?.dispatchEvent(new Event('click'));
+    expect(toggled).toBe(1);
+  });
+
+  it('renders Spanish labels when locale is Spanish', async () => {
+    TestBed.inject(LocaleService).setLocale('es');
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Problema');
+    expect(element.textContent).toContain('Mi rol');
+    expect(element.textContent).toContain('Ver código');
   });
 });

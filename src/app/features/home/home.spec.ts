@@ -1,11 +1,11 @@
 ﻿import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { signal } from '@angular/core';
 
 import { Home } from './home';
 import { ProjectCatalog } from '../../core/services/project-catalog';
 import { Project } from '../../core/models/project';
+import { LocaleService } from '../../core/services/locale';
 
 const sample: Project = {
   id: 'demo',
@@ -16,6 +16,8 @@ const sample: Project = {
   pending: [],
   url: 'https://example.com/demo',
   videoUrl: '/videos/demo.mp4',
+  indexLabel: '01 // DEMO',
+  stackLabel: 'Angular / Spring',
 };
 
 describe('Home', () => {
@@ -23,7 +25,6 @@ describe('Home', () => {
     await TestBed.configureTestingModule({
       imports: [Home],
       providers: [
-        provideRouter([]),
         {
           provide: ProjectCatalog,
           useValue: {
@@ -43,9 +44,8 @@ describe('Home', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.querySelectorAll('h1').length).toBe(1);
-    expect(element.querySelector('h1')?.textContent).toContain('end-to-end web products');
-    expect(element.textContent).toContain('Junior Full-Stack Developer');
-    expect(element.querySelector('a[href="#work"]')?.textContent).toContain('See my work');
+    expect(element.querySelector('h1')?.textContent).toContain('Full-Stack');
+    expect(element.querySelector('a[href="#proyectos"]')?.textContent).toContain('Ver proyectos');
   });
 
   it('renders the profile photo in the hero from the hero asset', async () => {
@@ -57,28 +57,32 @@ describe('Home', () => {
     expect(photo?.getAttribute('src')).toBe('/hero/tup.jpg');
   });
 
-  it('renders featured case studies before skills', async () => {
+  it('renders featured case studies before engineering and skills', async () => {
     const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const heading = element.querySelector('#featured-projects-heading');
+    const engineering = element.querySelector('#ingenieria');
     const skills = element.querySelector('app-skills');
 
-    expect(heading?.textContent).toContain('Project case studies');
+    expect(heading?.textContent).toContain('Proyectos');
+    expect(heading?.textContent).toContain('Destacados');
     expect(element.querySelector('app-project-card')).not.toBeNull();
     expect(heading).not.toBeNull();
+    expect(engineering).not.toBeNull();
     expect(skills).not.toBeNull();
-    expect(heading!.compareDocumentPosition(skills!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(heading!.compareDocumentPosition(engineering!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(engineering!.compareDocumentPosition(skills!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('shows about and contact sections with working links', async () => {
+  it('shows contact section with working links', async () => {
     const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const text = element.textContent ?? '';
+    const contact = element.querySelector('#contacto');
 
-    expect(text).toContain('About');
-    expect(text).toContain('Contact');
+    expect(contact).not.toBeNull();
+    expect(contact?.textContent).toContain('Creemos algo juntos');
     expect(element.querySelector('a[href="https://github.com/AndresALMA"]')).not.toBeNull();
     expect(element.querySelector('a[href="https://www.linkedin.com/in/andres-almarcha-775110363/"]')).not.toBeNull();
     expect(element.querySelector('a[href="https://wa.me/3515201040"]')).not.toBeNull();
@@ -93,5 +97,20 @@ describe('Home', () => {
 
     expect(text).not.toContain('[PLACEHOLDER]');
     expect(text).not.toContain('Beyond the code');
+  });
+
+  it('switches hero and contact copy when locale changes to English', async () => {
+    const fixture = TestBed.createComponent(Home);
+    await fixture.whenStable();
+    const locale = TestBed.inject(LocaleService);
+    locale.setLocale('en');
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.textContent).toContain("Let's talk");
+    expect(element.textContent).toContain('Featured');
+    expect(element.textContent).toContain('Projects');
+    expect(element.textContent).toContain("Let's build together");
+    expect(element.textContent).toContain('Open to junior opportunities');
   });
 });

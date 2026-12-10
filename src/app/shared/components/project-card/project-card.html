@@ -1,104 +1,229 @@
 ﻿@let item = project();
+@let cardTheme = theme();
 <article
   [id]="item.id"
-  class="case-card group grid overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 lg:grid-cols-2"
+  [class]="
+    cardTheme.stickyClass + ' ' + cardTheme.cardBg +
+    ' group overflow-hidden rounded-[30px] border border-white/20 text-white shadow-[0_20px_50px_rgba(0,0,0,0.28)] transition-transform duration-300 hover:scale-[1.01]'
+  "
 >
-  <div class="min-h-[260px] bg-black lg:min-h-full">
-    @if (item.imageUrl) {
-      <img
-        [src]="item.imageUrl"
-        [alt]="'Screenshot of ' + item.title"
-        class="h-full w-full object-cover"
-        width="960"
-        height="540"
-        loading="lazy"
-      />
-    } @else if (item.videoUrl) {
-      <video
-        #demoVideo
-        [muted]="true"
-        [src]="item.videoUrl"
-        [attr.poster]="item.posterUrl ?? null"
-        [attr.aria-label]="'Demo of ' + item.title"
-        class="h-full min-h-[260px] w-full bg-black object-contain"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="auto"
-        disablepictureinpicture
-        disableremoteplayback
-        (loadedmetadata)="playVideo(demoVideo)"
-        (loadeddata)="playVideo(demoVideo)"
-        (canplay)="playVideo(demoVideo)"
-      ></video>
-    } @else {
-      <div class="media-placeholder h-full min-h-[260px] w-full bg-slate-800/60" aria-hidden="true"></div>
-    }
-  </div>
+  <!-- Top Gradient Visual Banner -->
+  <div [class]="cardTheme.headerBg + ' relative flex h-[140px] items-center justify-between overflow-hidden p-6 sm:h-[170px] sm:p-8'">
+    <svg
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-20"
+      viewBox="0 0 800 200"
+      fill="none"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M0 140C160 60 280 200 440 120C600 40 700 160 800 90" stroke="white" stroke-width="2" />
+      <path d="M0 175C190 95 310 225 470 145C630 65 720 185 800 125" stroke="white" stroke-width="1.5" />
+    </svg>
 
-  <div class="flex flex-col gap-5 p-6 sm:p-8">
-    <div class="space-y-3">
-      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">Case study</p>
-      <h3 class="text-2xl font-semibold text-white">{{ item.title }}</h3>
-      <p class="text-sm leading-relaxed text-slate-400">{{ item.description }}</p>
+    <div class="relative z-10 flex min-w-0 items-center gap-4 sm:gap-5">
+      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/15 backdrop-blur-md sm:h-16 sm:w-16">
+        <span class="material-symbols-outlined text-2xl text-white sm:text-3xl" aria-hidden="true">
+          {{ item.icon ?? 'code' }}
+        </span>
+      </div>
+      <div class="min-w-0">
+        <p class="truncate font-mono text-[10px] font-bold uppercase tracking-widest text-white/80 sm:text-xs">
+          {{ item.metaRight ?? item.indexLabel ?? ('0' + (index() + 1)) }}
+        </p>
+        <h3 class="mt-1 truncate text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+          {{ item.title }}
+        </h3>
+      </div>
     </div>
 
-    <dl class="grid gap-3 text-sm sm:grid-cols-[120px_1fr]">
-      @if (item.problem) {
-        <dt class="font-semibold text-blue-300">Problem</dt>
-        <dd class="text-slate-200">{{ item.problem }}</dd>
-      }
-      @if (item.role) {
-        <dt class="font-semibold text-blue-300">My role</dt>
-        <dd class="text-slate-200">{{ item.role }}</dd>
-      }
-      <dt class="font-semibold text-blue-300">Evidence</dt>
-      <dd class="text-slate-200">{{ item.evidence }}</dd>
-      @if (item.nextImprovement) {
-        <dt class="font-semibold text-blue-300">Next improvement</dt>
-        <dd class="text-slate-200">{{ item.nextImprovement }}</dd>
-      }
-    </dl>
+    <!-- Tilted Glass Terminal Mini-Mockups -->
+    <div class="relative z-10 hidden items-center gap-3 sm:flex" aria-hidden="true">
+      <div class="w-36 -rotate-2 rounded-xl border border-white/20 bg-black/50 p-3 font-mono text-[10px] backdrop-blur-md transition-transform duration-300 group-hover:rotate-0">
+        <div class="flex items-center justify-between text-emerald-400">
+          <span>{{ item.statusBadge ?? 'Live repo' }}</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        </div>
+        <div class="mt-2 h-1.5 w-3/4 rounded-full bg-white/20"></div>
+        <div class="mt-1.5 h-1.5 w-1/2 rounded-full bg-white/10"></div>
+        <p class="mt-2.5 truncate text-white/75">{{ cardTheme.statusLabel }}</p>
+      </div>
 
-    <ul data-tech class="flex flex-wrap gap-2" aria-label="Technologies">
+      <div class="w-36 rotate-2 rounded-xl border border-white/20 bg-black/55 p-3 font-mono text-[10px] backdrop-blur-md transition-transform duration-300 group-hover:rotate-0">
+        <div class="flex items-center justify-between text-white/80">
+          <span>{{ item.category ?? 'Project' }}</span>
+          <span [class]="cardTheme.accentPill">UTN</span>
+        </div>
+        <div class="mt-2 rounded-md border border-white/15 bg-black/50 px-2 py-1 text-[9px] text-white/80">
+          &gt; {{ item.tech.slice(0, 2).join(' · ') }}
+        </div>
+        <div class="mt-2 rounded-md bg-white py-1 text-center text-[9px] font-extrabold text-black">
+          {{ locale.locale() === 'es' ? 'Ver código' : 'View code' }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Body -->
+  <div class="space-y-5 p-5 sm:p-7 md:p-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white sm:text-xs">
+        {{ item.indexLabel ?? item.category ?? (locale.locale() === 'es' ? 'Caso de estudio' : 'Case study') }}
+      </span>
+      @if (item.stackLabel) {
+        <span class="font-mono text-xs text-white/70">{{ item.stackLabel }}</span>
+      }
+    </div>
+
+    <p class="text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+      {{ item.description }}
+    </p>
+
+    @if (item.highlights?.length) {
+      <ul class="grid gap-3 sm:grid-cols-2" aria-label="Highlights">
+        @for (highlight of item.highlights; track highlight) {
+          <li class="flex items-start gap-2.5 text-sm leading-relaxed text-white/80">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span>{{ highlight }}</span>
+          </li>
+        }
+      </ul>
+    }
+
+    <ul data-tech class="flex flex-wrap gap-2" [attr.aria-label]="locale.locale() === 'es' ? 'Tecnologías' : 'Technologies'">
       @for (id of item.tech; track id) {
         @let skill = skillById.get(id);
-        <li class="inline-flex items-center gap-1.5 rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">
+        <li class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
           @if (skill) {
             @if (skill.logo) {
-              <img [src]="'/logos/' + skill.logo" alt="" class="h-4 w-4 object-contain" width="16" height="16" />
-            } @else {
-              <span aria-hidden="true" class="font-semibold text-slate-400">{{ skillAbbreviation(skill) }}</span>
+              <img [src]="'/logos/' + skill.logo" alt="" class="h-3.5 w-3.5 object-contain" width="14" height="14" />
             }
             <span>{{ skill.name }}</span>
           } @else {
-            <span class="font-semibold text-amber-300">[PLACEHOLDER] skill {{ id }}</span>
+            <span>{{ id }}</span>
           }
         </li>
       }
     </ul>
 
     @if (item.pending.length) {
-      <ul data-pending class="rounded-lg border border-amber-500/70 bg-amber-500/10 p-3 text-xs text-amber-200" aria-label="Pending information">
+      <ul data-pending class="rounded-2xl border border-amber-400/50 bg-amber-500/10 p-3 text-xs text-amber-200" [attr.aria-label]="locale.locale() === 'es' ? 'Información pendiente' : 'Pending information'">
         @for (field of item.pending; track field) {
           <li>{{ field }}</li>
         }
       </ul>
     }
 
-    <div class="mt-auto flex flex-wrap gap-4 pt-2">
-      @if (item.url) {
-        <a
-          [href]="item.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          [attr.aria-label]="'Open ' + item.title + ' repository in a new tab'"
-          class="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+    <!-- Expandable Live Video Demo & Technical Case Study -->
+    @if (expanded()) {
+      <div
+        [id]="'project-panel-' + item.id"
+        class="grid gap-5 rounded-2xl border border-white/15 bg-black/40 p-4 sm:p-5 lg:grid-cols-2"
+      >
+        <div class="min-h-[220px] overflow-hidden rounded-xl border border-white/10 bg-black">
+          @if (item.imageUrl) {
+            <img
+              [src]="item.imageUrl"
+              [alt]="'Screenshot of ' + item.title"
+              class="h-full w-full object-cover"
+              width="960"
+              height="540"
+              loading="lazy"
+            />
+          } @else if (item.videoUrl) {
+            <video
+              #demoVideo
+              [muted]="true"
+              [src]="item.videoUrl"
+              [attr.poster]="item.posterUrl ?? null"
+              [attr.aria-label]="(locale.locale() === 'es' ? 'Demo de ' : 'Demo of ') + item.title"
+              class="h-full min-h-[220px] w-full bg-black object-contain"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              disablepictureinpicture
+              disableremoteplayback
+              (loadedmetadata)="playVideo(demoVideo)"
+              (loadeddata)="playVideo(demoVideo)"
+              (canplay)="playVideo(demoVideo)"
+            ></video>
+          } @else {
+            <div class="media-placeholder h-full min-h-[220px] w-full bg-white/5" aria-hidden="true"></div>
+          }
+        </div>
+
+        <dl class="grid gap-3 text-sm sm:grid-cols-[120px_1fr]">
+          @if (item.problem) {
+            <dt class="font-bold text-white">{{ locale.locale() === 'es' ? 'Problema' : 'Problem' }}</dt>
+            <dd class="text-white/75">{{ item.problem }}</dd>
+          }
+          @if (item.role) {
+            <dt class="font-bold text-white">{{ locale.locale() === 'es' ? 'Mi rol' : 'My role' }}</dt>
+            <dd class="text-white/75">{{ item.role }}</dd>
+          }
+          <dt class="font-bold text-white">{{ locale.locale() === 'es' ? 'Evidencia' : 'Evidence' }}</dt>
+          <dd class="text-white/75">{{ item.evidence }}</dd>
+          @if (item.nextImprovement) {
+            <dt class="font-bold text-white">{{ locale.locale() === 'es' ? 'Próxima mejora' : 'Next improvement' }}</dt>
+            <dd class="text-white/75">{{ item.nextImprovement }}</dd>
+          }
+        </dl>
+      </div>
+    }
+
+    <!-- Card Footer Actions -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+      <div class="min-w-0">
+        @if (displayUrl()) {
+          <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-white/50">
+            {{ locale.locale() === 'es' ? 'REPOSITORIO' : 'REPOSITORY' }}
+          </p>
+          <p class="truncate font-mono text-xs text-white/80">{{ displayUrl() }}</p>
+        }
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          (click)="toggle()"
+          [attr.aria-expanded]="expanded()"
+          [attr.aria-controls]="'project-panel-' + item.id"
+          class="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/10"
         >
-          View repo <span aria-hidden="true">-&gt;</span>
-        </a>
-      }
+          {{
+            expanded()
+              ? (locale.locale() === 'es' ? 'Ocultar demo' : 'Hide demo')
+              : (locale.locale() === 'es' ? 'Ver demo & detalles' : 'Watch demo & details')
+          }}
+        </button>
+
+        @if (item.url) {
+          <a
+            [href]="item.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="(locale.locale() === 'es' ? 'Abrir repositorio de ' : 'Open repository of ') + item.title + (locale.locale() === 'es' ? ' en una pestaña nueva' : ' in a new tab')"
+            class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-extrabold text-black transition hover:bg-zinc-200"
+          >
+            {{ locale.locale() === 'es' ? 'Ver código' : 'View code' }}
+            <span aria-hidden="true">→</span>
+          </a>
+        }
+      </div>
     </div>
   </div>
 </article>

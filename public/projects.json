@@ -2,6 +2,17 @@
   {
     "id": "tcg-pokemon",
     "title": "TCG Pokémon",
+    "indexLabel": "01 // FULL-STACK APP",
+    "category": "Full-Stack",
+    "statusBadge": "Live repo",
+    "stackLabel": "Angular 21 / Spring Boot / PostgreSQL",
+    "subtitle": "Digital trading card game where two players can play with real-time moves.",
+    "metaRight": "TCG / REAL-TIME",
+    "icon": "swords",
+    "highlights": [
+      "Spring Boot engine for game rules; PostgreSQL snapshots with Flyway migrations.",
+      "Real-time moves over STOMP/WebSocket with a typed Angular 21 client."
+    ],
     "description": "Digital trading card game where two players can play with real-time moves.",
     "problem": "Build a playable TCG with consistent game state and live interaction.",
     "role": "Full-stack student project (UTN) - frontend, backend and data model.",
@@ -16,6 +27,17 @@
   {
     "id": "tcg-pokemon-store",
     "title": "TCG Pokémon Store",
+    "indexLabel": "02 // E-COMMERCE",
+    "category": "E-Commerce",
+    "statusBadge": "Live repo",
+    "stackLabel": "React / Express / MongoDB / Redis",
+    "subtitle": "Pokémon TCG storefront with a React client and an Express REST API.",
+    "metaRight": "STORE / API",
+    "icon": "storefront",
+    "highlights": [
+      "Imported 2,916 cards into MongoDB; kept carts in Redis with a 24h TTL.",
+      "Secured routes with JWT and bcrypt; weighted the scratch-card draw by rarity."
+    ],
     "description": "Pokémon TCG storefront with a React client and an Express REST API.",
     "problem": "Handle a large card catalog and user cart/auth flows in a simple web store.",
     "role": "Full-stack student project (UTN) - React UI, Express API and database integration.",
@@ -30,6 +52,17 @@
   {
     "id": "skingraph",
     "title": "SkinGraph",
+    "indexLabel": "03 // GRAPH DATA",
+    "category": "Data / Graph",
+    "statusBadge": "Live repo",
+    "stackLabel": "Next.js / Neo4j / TypeScript",
+    "subtitle": "CS2 skin market intelligence backed by a Neo4j graph.",
+    "metaRight": "NEO4J / NEXT.JS",
+    "icon": "hub",
+    "highlights": [
+      "Modeled skins, traders and risk cycles in Neo4j with documented Cypher queries.",
+      "Exposed Next.js Route Handlers over a typed graph model for market exploration."
+    ],
     "description": "CS2 skin market intelligence backed by a Neo4j graph.",
     "problem": "Explore relationships between skins, traders and risk patterns in market data.",
     "role": "Full-stack student project (UTN) - data model, graph queries and Next.js UI.",
