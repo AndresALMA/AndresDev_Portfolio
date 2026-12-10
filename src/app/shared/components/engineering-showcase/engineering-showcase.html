@@ -1,0 +1,192 @@
+<section
+  id="ingenieria"
+  aria-labelledby="engineering-heading"
+  class="relative overflow-hidden bg-gradient-to-b from-[#090214] via-[#1a0833] to-[#090214] py-24 text-white"
+>
+  <div
+    class="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/10 blur-[140px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-[1300px] px-6 md:px-12">
+    <header class="mx-auto max-w-3xl text-center">
+      <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-purple-300">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">auto_awesome</span>
+        {{ locale.locale() === 'es' ? 'VALOR DIFERENCIAL · FULL-STACK & DATOS' : 'CORE CAPABILITIES · FULL-STACK & DATA' }}
+      </p>
+      <h2
+        id="engineering-heading"
+        class="mt-4 bg-gradient-to-r from-purple-400 via-indigo-300 to-cyan-400 bg-clip-text text-4xl font-black leading-tight tracking-tight text-transparent md:text-5xl lg:text-6xl"
+      >
+        {{ locale.locale() === 'es' ? 'Ingeniería de Software + Demos Reales' : 'Software Engineering + Live Demos' }}
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-300 md:text-base">
+        {{ locale.locale() === 'es'
+          ? 'Del modelo de datos a la interfaz: decisiones técnicas visibles, demos reales y foco en producto.'
+          : 'From data model to interface: visible technical decisions, real demos, and product focus.' }}
+      </p>
+    </header>
+
+    <!-- 3 Vertical White Cards -->
+    <div class="mx-auto mt-14 grid max-w-[1200px] grid-cols-1 gap-8 md:grid-cols-3">
+      @for (item of specialties(); track item.id; let i = $index) {
+        <article class="group flex flex-col overflow-hidden rounded-[26px] border border-white/10 bg-white text-zinc-900 shadow-2xl transition-transform duration-300 hover:-translate-y-2">
+          <div class="relative h-[190px] overflow-hidden sm:h-[210px]">
+            <img
+              [src]="item.imageUrl"
+              [alt]="item.title"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              width="640"
+              height="360"
+              loading="lazy"
+            />
+            <span
+              [class]="
+                'absolute left-4 top-4 rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-black ' +
+                (i === 1 ? 'bg-[#10B981]' : 'bg-[#F59E0B]')
+              "
+            >
+              {{ i === 0 ? 'BACKEND & APIS' : i === 1 ? 'ALTO RENDIMIENTO' : 'MODELADO DE DATOS' }}
+            </span>
+            <span
+              class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md"
+              aria-hidden="true"
+            >
+              <span class="material-symbols-outlined text-lg">{{ item.icon }}</span>
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col p-6 sm:p-7">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+              {{ locale.locale() === 'es' ? 'ESPECIALIDAD' : 'SPECIALTY' }}
+            </p>
+            <h3 class="mt-2 text-lg font-extrabold leading-snug text-zinc-900 sm:text-xl">
+              {{ item.title }}
+            </h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-600">
+              {{ item.description }}
+            </p>
+            <div class="mt-6 border-t border-zinc-100 pt-4">
+              <p class="mb-3 text-[11px] font-semibold text-zinc-400">
+                {{ locale.locale() === 'es' ? 'Implementado en repositorios reales' : 'Implemented in real repositories' }}
+              </p>
+              <a
+                [href]="item.ctaHref"
+                class="inline-flex w-full items-center justify-center rounded-full bg-black px-5 py-3 text-xs font-extrabold text-white transition hover:bg-zinc-800"
+              >
+                {{ item.ctaLabel }}
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Real Local Video Demos Switcher -->
+    <div class="mx-auto mt-16 max-w-[1200px] rounded-[28px] border border-white/15 bg-black/40 p-6 backdrop-blur-md sm:p-8">
+      <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-purple-300">
+            {{ locale.locale() === 'es' ? 'Demos en ejecución' : 'Live execution demos' }}
+          </p>
+          <p class="mt-1 text-sm text-zinc-300">
+            {{ locale.locale() === 'es' ? 'Grabaciones reales de las aplicaciones funcionando.' : 'Real recordings of the applications in action.' }}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2" aria-label="Video mode">
+          <button
+            type="button"
+            (click)="setMode('fixed')"
+            [attr.aria-pressed]="videoMode() === 'fixed'"
+            [class]="
+              'rounded-full px-4 py-2 text-xs font-bold transition ' +
+              (videoMode() === 'fixed'
+                ? 'bg-white text-black'
+                : 'border border-white/25 bg-transparent text-zinc-300 hover:bg-white/10 hover:text-white')
+            "
+          >
+            {{ locale.locale() === 'es' ? 'Video fijo' : 'Fixed video' }}
+          </button>
+          <button
+            type="button"
+            (click)="setMode('carousel')"
+            [attr.aria-pressed]="videoMode() === 'carousel'"
+            [class]="
+              'rounded-full px-4 py-2 text-xs font-bold transition ' +
+              (videoMode() === 'carousel'
+                ? 'bg-white text-black'
+                : 'border border-white/25 bg-transparent text-zinc-300 hover:bg-white/10 hover:text-white')
+            "
+          >
+            {{ locale.locale() === 'es' ? 'Deslizable' : 'Carousel' }}
+          </button>
+        </div>
+      </div>
+
+      @if (videoMode() === 'fixed') {
+        <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <div class="overflow-hidden rounded-2xl border border-white/15 bg-black">
+            <video
+              [src]="activeVideo().videoUrl ?? ''"
+              [poster]="activeVideo().posterUrl"
+              class="aspect-video w-full bg-black object-contain"
+              [attr.aria-label]="activeVideo().label"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              disablepictureinpicture
+              disableremoteplayback
+            ></video>
+            <div class="border-t border-white/10 px-4 py-3">
+              <p class="font-mono text-xs font-bold uppercase tracking-wider text-purple-300">{{ activeVideo().label }}</p>
+            </div>
+          </div>
+
+          <div class="grid gap-3">
+            @for (video of videos; track video.id; let i = $index) {
+              <button
+                type="button"
+                (click)="selectVideo(i)"
+                [class]="
+                  'flex items-center gap-4 rounded-2xl border px-4 py-3 text-left transition ' +
+                  (activeVideoIndex() === i
+                    ? 'border-purple-400/60 bg-white/10'
+                    : 'border-white/10 bg-white/5 hover:border-white/25')
+                "
+              >
+                <img [src]="video.posterUrl" [alt]="video.label" class="h-14 w-20 rounded-lg object-cover" width="160" height="90" loading="lazy" />
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-white">{{ video.label }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      } @else {
+        <div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
+          @for (video of videos; track video.id) {
+            <figure class="min-w-[85%] snap-center overflow-hidden rounded-2xl border border-white/15 bg-black sm:min-w-[70%] lg:min-w-[48%]">
+              <video
+                [src]="video.videoUrl ?? ''"
+                [poster]="video.posterUrl"
+                class="aspect-video w-full bg-black object-contain"
+                [attr.aria-label]="video.label"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                disablepictureinpicture
+                disableremoteplayback
+              ></video>
+              <figcaption class="border-t border-white/10 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-purple-300">
+                {{ video.label }}
+              </figcaption>
+            </figure>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
