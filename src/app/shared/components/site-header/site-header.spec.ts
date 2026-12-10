@@ -1,26 +1,25 @@
 ﻿import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 
+import { LocaleService } from '../../../core/services/locale';
 import { SiteHeader } from './site-header';
 
 describe('SiteHeader', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SiteHeader],
-      providers: [provideRouter([])],
     }).compileComponents();
   });
 
-  it('exposes navigation to the work, about and contact sections', async () => {
+  it('exposes navigation to the main sections', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const links = Array.from(element.querySelectorAll('a[href]')).map((link) => link.getAttribute('href'));
 
-    expect(links).toContain('#work');
-    expect(links).toContain('#about');
-    expect(links).toContain('#contact');
-    expect(links).not.toContain('/projects');
+    expect(links).toContain('#inicio');
+    expect(links).toContain('#proyectos');
+    expect(links).toContain('#ingenieria');
+    expect(links).toContain('#contacto');
   });
 
   it('renders a CV download control with safe PDF targets', async () => {
@@ -39,49 +38,50 @@ describe('SiteHeader', () => {
     expect(Array.from(element.querySelectorAll('a')).some((link) => link.getAttribute('href') === '#')).toBe(false);
   });
 
-  it('renders real GitHub and LinkedIn profile links with safe targets', async () => {
+  it('renders the GitHub profile link and a contact CTA', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    const profileLinks = Array.from(element.querySelectorAll('a')).filter((link) => {
-      const href = link.getAttribute('href') ?? '';
-      return href.includes('github.com/') || href.includes('linkedin.com/');
-    });
+    const github = element.querySelector('a[href="https://github.com/AndresALMA"]');
+    const cta = Array.from(element.querySelectorAll('a')).find((link) => link.getAttribute('href') === '#contacto');
 
-    expect(profileLinks.map((link) => link.getAttribute('href'))).toEqual([
-      'https://github.com/AndresALMA',
-      'https://www.linkedin.com/in/andres-almarcha-775110363/',
-    ]);
-
-    for (const link of profileLinks) {
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toContain('noopener');
-      expect(link.getAttribute('rel')).toContain('noreferrer');
-      expect(link.getAttribute('aria-label')).toBeTruthy();
-    }
+    expect(github?.getAttribute('target')).toBe('_blank');
+    expect(github?.getAttribute('rel')).toContain('noopener');
+    expect(cta?.textContent?.trim().length).toBeGreaterThan(0);
   });
 
   it('labels the brand link for assistive technology', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
     await fixture.whenStable();
-    const brand = (fixture.nativeElement as HTMLElement).querySelector('a[aria-label="AndresDev, home"]');
+    const brand = (fixture.nativeElement as HTMLElement).querySelector('a[aria-label="Andres Almarcha, home"]');
 
-    expect(brand?.getAttribute('href')).toBe('/');
+    expect(brand?.getAttribute('href')).toBe('#inicio');
   });
 
   it('shows mobile menu actions for navigation and profiles', async () => {
     const fixture = TestBed.createComponent(SiteHeader);
-    fixture.componentInstance.menuOpen = true;
+    fixture.componentInstance.menuOpen.set(true);
     fixture.detectChanges();
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const mobileNav = element.querySelector('#mobile-nav');
 
-    expect(mobileNav?.textContent).toContain('Work');
-    expect(mobileNav?.textContent).toContain('About');
-    expect(mobileNav?.textContent).toContain('Contact');
+    expect(mobileNav?.textContent).toContain('Inicio');
+    expect(mobileNav?.textContent).toContain('Proyectos');
+    expect(mobileNav?.textContent).toContain('Ingeniería');
+    expect(mobileNav?.textContent).toContain('Contacto');
     expect(mobileNav?.querySelector('a[href="https://github.com/AndresALMA"]')).not.toBeNull();
-    expect(mobileNav?.querySelector('a[href="https://www.linkedin.com/in/andres-almarcha-775110363/"]')).not.toBeNull();
-    expect(mobileNav?.textContent).toContain('Resume');
+  });
+
+  it('keeps the locale toggle in sync with the shared locale service', async () => {
+    const fixture = TestBed.createComponent(SiteHeader);
+    await fixture.whenStable();
+    const locale = TestBed.inject(LocaleService);
+    locale.setLocale('en');
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Home');
+    expect(element.textContent).toContain("Let's talk");
   });
 });

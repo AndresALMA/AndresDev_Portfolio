@@ -1,10 +1,10 @@
-@if (phone) {
+@if (phone()) {
   <a
-    [href]="'https://wa.me/' + phone"
+    [href]="href()"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Contact on WhatsApp"
-    class="fixed bottom-6 right-6 z-[60] inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-500 text-white shadow-[0_4px_12px_rgba(22,163,74,0.4)] transition hover:scale-110 hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500/50 focus:ring-offset-2 focus:ring-offset-ink"
+    [attr.aria-label]="label()"
+    class="fixed bottom-6 right-6 z-50 inline-flex items-center justify-center rounded-full bg-[#25D366] p-4 text-white shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] transition duration-200 hover:scale-110 hover:shadow-[0_6px_20px_rgba(37,211,102,0.5)] active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-black"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

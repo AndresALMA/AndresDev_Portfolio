@@ -1,15 +1,17 @@
 <div class="flex items-center gap-2">
   <div
-    class="flex items-center rounded-lg border border-white/10 bg-black/20 p-0.5 backdrop-blur"
-    aria-label="Resume language"
+    class="flex items-center rounded-xl border border-white/25 bg-white/5 p-0.5 backdrop-blur-md"
+    [attr.aria-label]="lang === 'es' ? 'Idioma del CV' : 'Resume language'"
   >
     <button
       type="button"
       (click)="setLang('es')"
       [attr.aria-pressed]="lang === 'es'"
       [class]="
-        'rounded-md px-2.5 py-1 text-xs font-medium transition-colors ' +
-        (lang === 'es' ? 'bg-white text-black' : 'text-zinc-400 hover:bg-white/10 hover:text-white')
+        'rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors duration-200 ' +
+        (lang === 'es'
+          ? 'bg-white text-black'
+          : 'text-zinc-300 hover:bg-white/10 hover:text-white')
       "
     >
       ES
@@ -19,8 +21,10 @@
       (click)="setLang('en')"
       [attr.aria-pressed]="lang === 'en'"
       [class]="
-        'rounded-md px-2.5 py-1 text-xs font-medium transition-colors ' +
-        (lang === 'en' ? 'bg-white text-black' : 'text-zinc-400 hover:bg-white/10 hover:text-white')
+        'rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors duration-200 ' +
+        (lang === 'en'
+          ? 'bg-white text-black'
+          : 'text-zinc-300 hover:bg-white/10 hover:text-white')
       "
     >
       EN
@@ -32,7 +36,7 @@
     target="_blank"
     rel="noopener noreferrer"
     [attr.aria-label]="ariaLabel"
-    class="whitespace-nowrap rounded-xl border border-white/10 bg-white px-4 py-2 text-sm font-semibold text-black transition hover:bg-zinc-200"
+    class="whitespace-nowrap rounded-xl border border-white/30 px-3.5 py-2 text-xs font-bold text-white transition-colors duration-200 hover:bg-white/10"
   >
     {{ cvText }}
   </a>

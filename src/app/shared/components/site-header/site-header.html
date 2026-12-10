@@ -1,63 +1,66 @@
-<header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-ink/85 backdrop-blur">
-  <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-    <a
-      routerLink="/"
-      aria-label="AndresDev, home"
-      class="font-bold tracking-tighter text-white"
-    >
-      <span class="block text-lg font-bold tracking-tight sm:text-xl">AndresDev<span class="text-accent">.</span></span>
-    </a>
+<header
+  [class]="
+    'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ' +
+    (isScrolled()
+      ? 'bg-black/80 backdrop-blur-md pt-3 pb-3 shadow-2xl border-b border-white/10'
+      : 'bg-transparent pt-6 pb-2')
+  "
+>
+  <div class="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4 px-6 md:px-12 py-2">
+    <div class="flex-1">
+      <a
+        href="#inicio"
+        aria-label="Andres Almarcha, home"
+        class="inline-block text-lg sm:text-xl font-bold tracking-tight text-white transition-opacity hover:opacity-80"
+      >
+        Andres Almarcha
+      </a>
+    </div>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
-      <a
-        href="#work"
-        class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
-      >
-        Work
-      </a>
-      <a
-        href="#about"
-        class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
-      >
-        About
-      </a>
-      <a
-        href="#contact"
-        class="text-sm font-medium text-slate-400 transition-colors hover:text-white"
-      >
-        Contact
-      </a>
+    <nav class="hidden flex-1 items-center justify-center gap-8 lg:flex" aria-label="Primary">
+      @for (item of navItems; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          [class]="
+            'relative py-1 text-sm font-medium transition-colors duration-200 ' +
+            (activeSection() === item.id ? 'text-white' : 'text-zinc-400 hover:text-white')
+          "
+          [attr.aria-current]="activeSection() === item.id ? 'true' : null"
+        >
+          {{ navLabel(item) }}
+          @if (activeSection() === item.id) {
+            <span class="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-white" aria-hidden="true"></span>
+          }
+        </a>
+      }
     </nav>
 
-    <div class="hidden items-center gap-3 md:flex">
-      <app-cv-download />
+    <div class="hidden flex-1 items-center justify-end gap-3 lg:flex">
       <a
         href="https://github.com/AndresALMA"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="AndresDev on GitHub"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800"
+        aria-label="Andres Almarcha on GitHub"
+        class="inline-flex items-center gap-2 rounded-xl border border-white/30 px-4 py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-white/10"
       >
-        <img src="/logos/github.svg" alt="" class="h-5 w-5" width="20" height="20" />
+        GitHub
       </a>
       <a
-        href="https://www.linkedin.com/in/andres-almarcha-775110363/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Andres Almarcha on LinkedIn"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800"
+        href="#contacto"
+        class="inline-flex items-center rounded-xl border border-white bg-white px-4 py-2 text-sm font-bold text-black transition-colors duration-200 hover:bg-zinc-200"
       >
-        <img src="/logos/linkedin.svg" alt="" class="h-5 w-5" width="20" height="20" />
+        {{ locale.locale() === 'es' ? 'Hablemos' : "Let's talk" }}
       </a>
+      <app-cv-download />
     </div>
 
     <button
       type="button"
       (click)="toggleMenu()"
-      [attr.aria-expanded]="menuOpen"
+      [attr.aria-expanded]="menuOpen()"
       aria-controls="mobile-nav"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-md text-white transition hover:bg-slate-800 md:hidden"
-      [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-black/40 text-white backdrop-blur-md transition-colors duration-200 hover:bg-white/10 lg:hidden"
+      [attr.aria-label]="menuOpen() ? (locale.locale() === 'es' ? 'Cerrar menú' : 'Close menu') : (locale.locale() === 'es' ? 'Abrir menú' : 'Open menu')"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -69,10 +72,10 @@
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
-        class="h-6 w-6"
+        class="h-5 w-5"
         aria-hidden="true"
       >
-        @if (menuOpen) {
+        @if (menuOpen()) {
           <path d="M18 6 6 18"></path>
           <path d="m6 6 12 12"></path>
         } @else {
@@ -84,55 +87,46 @@
     </button>
   </div>
 
-  @if (menuOpen) {
-    <div id="mobile-nav" class="border-t border-white/10 bg-ink/95 px-6 py-4 backdrop-blur md:hidden">
+  @if (menuOpen()) {
+    <div id="mobile-nav" class="border-t border-white/10 bg-black/95 px-6 py-5 backdrop-blur-xl lg:hidden">
       <nav class="flex flex-col gap-1" aria-label="Mobile">
-        <a
-          href="#work"
-          (click)="closeMenu()"
-          class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
-        >
-          Work
-        </a>
-        <a
-          href="#about"
-          (click)="closeMenu()"
-          class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
-        >
-          About
-        </a>
-        <a
-          href="#contact"
-          (click)="closeMenu()"
-          class="block rounded-md px-2 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
-        >
-          Contact
-        </a>
+        @for (item of navItems; track item.id) {
+          <a
+            [href]="'#' + item.id"
+            (click)="closeMenu()"
+            [class]="
+              'block rounded-xl px-3 py-3 text-sm font-medium transition-colors duration-200 hover:bg-white/10 ' +
+              (activeSection() === item.id ? 'bg-white/5 text-white' : 'text-zinc-400 hover:text-white')
+            "
+          >
+            {{ navLabel(item) }}
+          </a>
+        }
       </nav>
 
-      <div class="mt-4 border-t border-slate-800 pt-4">
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Resume</p>
+      <div class="mt-4 border-t border-white/10 pt-4">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-400">
+          {{ locale.locale() === 'es' ? 'Idioma & CV' : 'Language & Resume' }}
+        </p>
         <app-cv-download />
       </div>
 
-      <div class="mt-4 flex items-center gap-3 border-t border-slate-800 pt-4">
+      <div class="mt-4 flex items-center gap-3 border-t border-white/10 pt-4">
         <a
           href="https://github.com/AndresALMA"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="AndresDev on GitHub"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-700 text-slate-300 transition hover:bg-slate-800"
+          aria-label="Andres Almarcha on GitHub"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/30 px-4 py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-white/10"
         >
-          <img src="/logos/github.svg" alt="" class="h-5 w-5" width="20" height="20" />
+          GitHub
         </a>
         <a
-          href="https://www.linkedin.com/in/andres-almarcha-775110363/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Andres Almarcha on LinkedIn"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-700 text-slate-300 transition hover:bg-slate-800"
+          href="#contacto"
+          (click)="closeMenu()"
+          class="inline-flex items-center rounded-xl border border-white bg-white px-4 py-2 text-sm font-bold text-black transition-colors duration-200 hover:bg-zinc-200"
         >
-          <img src="/logos/linkedin.svg" alt="" class="h-5 w-5" width="20" height="20" />
+          {{ locale.locale() === 'es' ? 'Hablemos' : "Let's talk" }}
         </a>
       </div>
     </div>

@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
+import { Locale } from '../../../core/models/portfolio';
+import { LocaleService } from '../../../core/services/locale';
 
 @Component({
   selector: 'app-cv-download',
@@ -6,7 +9,11 @@ import { Component } from '@angular/core';
   styleUrl: './cv-download.css',
 })
 export class CvDownload {
-  lang: 'es' | 'en' = 'en';
+  readonly locale = inject(LocaleService);
+
+  get lang(): Locale {
+    return this.locale.locale();
+  }
 
   get cvText(): string {
     return this.lang === 'es' ? 'Descargar CV' : 'Download CV';
@@ -19,10 +26,10 @@ export class CvDownload {
   }
 
   get cvHref(): string {
-    return this.lang === 'es' ? '/cv-es.pdf' : '/cv-en.pdf';
+    return this.locale.cvPath();
   }
 
-  setLang(l: 'es' | 'en'): void {
-    this.lang = l;
+  setLang(lang: Locale): void {
+    this.locale.setLocale(lang);
   }
 }
